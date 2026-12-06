@@ -1,0 +1,3657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEnT-S Proctored Exam & Assessment Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-workspace: #e8ecef;
+      --card-bg: #ffffff;
+      --border-subtle: #d5dce2;
+      --navy-dark: #193242;
+      --cents-blue: #1d8ece;
+      --cents-qnum: #1d70b8;
+      --btn-slate: #6c92b4;
+      --btn-slate-hover: #547a9c;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-workspace);
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .rtl-fa {
+      font-family: 'Vazirmatn', 'Inter', sans-serif;
+      direction: rtl;
+    }
+
+    /* Mathematical Typography */
+    .math, var {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    }
+    var {
+      font-style: italic;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      line-height: 1.1;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.4px solid currentColor;
+      padding: 0 0.28em 0.08em;
+      width: 100%;
+      text-align: center;
+    }
+    .frac > span:last-child {
+      padding: 0.08em 0.28em 0;
+      width: 100%;
+      text-align: center;
+    }
+    .radicand {
+      border-top: 1.3px solid currentColor;
+      padding-top: 1px;
+      margin-left: -1px;
+    }
+
+    /* Custom Dark Thin Scrollbar */
+    .cents-scroll::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .cents-scroll::-webkit-scrollbar-track {
+      background: #edf1f5;
+      border-radius: 8px;
+    }
+    .cents-scroll::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 8px;
+    }
+    .cents-scroll::-webkit-scrollbar-thumb:hover {
+      background: #0f172a;
+    }
+
+    /* Exam Tables inside Stems */
+    .exam-table {
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.96em;
+      min-width: 280px;
+      background: #ffffff;
+    }
+    .exam-table th, .exam-table td {
+      border: 1.5px solid #cbd5e1;
+      padding: 7px 16px;
+      text-align: center;
+    }
+    .exam-table th {
+      background-color: #f1f5f9;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    /* Font scale modifiers */
+    .scale-normal .q-content-zoom { font-size: 1.04rem; line-height: 1.65; }
+    .scale-large .q-content-zoom { font-size: 1.18rem; line-height: 1.72; }
+    .scale-xlarge .q-content-zoom { font-size: 1.32rem; line-height: 1.78; }
+
+    .opt-row {
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+    }
+    .opt-row:active {
+      transform: scale(0.996);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="scale-normal min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       TOAST NOTIFICATION BANNER
+  ========================================================== -->
+  <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[80] flex flex-col gap-2 pointer-events-none max-w-lg w-full px-4"></div>
+
+  <!-- =========================================================
+       VIEW 0: AUTHENTICATION / LOGIN SCREEN (Username & Password)
+  ========================================================== -->
+  <div id="view-login" class="flex-1 flex items-center justify-center p-4 sm:p-8">
+    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl border border-[#d5dce2] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Left Brand & Proctoring Info Column -->
+      <div class="lg:col-span-5 bg-[#193242] text-white p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div class="space-y-5">
+          <!-- Company Logo & Name Slot -->
+          <div class="flex items-center gap-3.5">
+            <div id="login-company-logo" class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden">
+              <!-- Default Brand SVG -->
+              <svg class="w-7 h-7 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+              </svg>
+            </div>
+            <div>
+              <div id="login-company-name" class="text-lg font-extrabold tracking-wide text-white">Elmino Assessment Hub</div>
+              <div class="text-xs text-sky-200/90">CEnT-S Computer-Based Testing</div>
+            </div>
+          </div>
+
+          <div class="border-t border-white/15 pt-5 space-y-2.5 rtl-fa text-right">
+            <h1 class="text-xl font-extrabold text-white">ورود به سامانه آزمون تحت نظارت</h1>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              برای ورود به محیط آزمون یا پنل مدیریت و گزارش‌گیری، نام کاربری و رمز عبور اختصاصی خود را وارد کنید.
+            </p>
+          </div>
+
+          <!-- Proctoring Notice in Persian -->
+          <div class="bg-white/10 border border-white/15 rounded-xl p-4 space-y-2 rtl-fa text-right text-xs text-slate-200 leading-relaxed">
+            <div class="font-bold text-amber-300 flex items-center gap-1.5">
+              <span>⚠</span>
+              <span>قوانین نظارت هوشمند آزمون:</span>
+            </div>
+            <p>• سوالات و گزینه‌ها در هر تلاش به‌صورت خودکار و تصادفی شافل می‌شوند.</p>
+            <p>• خروج از تب آزمون، تعویض پنجره یا خروج از حالت تمام‌صفحه/زوم ثبت و هشدار داده می‌شود.</p>
+          </div>
+        </div>
+
+        <!-- Ready-to-Use Demo Credentials Box -->
+        <div class="bg-slate-900/60 border border-white/10 rounded-xl p-4 space-y-2.5 text-xs">
+          <div class="font-bold uppercase tracking-wider text-sky-300 flex items-center justify-between">
+            <span>Demo Login Credentials</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-slate-200">Click to Fill</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="fillDemoAccount('admin', 'Admin@123')"
+              class="text-left p-2.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 transition cursor-pointer"
+            >
+              <div class="font-bold text-amber-300">Admin Account</div>
+              <div class="text-slate-200 font-mono mt-0.5">user: admin</div>
+              <div class="text-slate-300 font-mono">pass: Admin@123</div>
+            </button>
+            <button
+              type="button"
+              onclick="fillDemoAccount('candidate1', 'Exam@123')"
+              class="text-left p-2.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 transition cursor-pointer"
+            >
+              <div class="font-bold text-sky-300">Candidate Account</div>
+              <div class="text-slate-200 font-mono mt-0.5">user: candidate1</div>
+              <div class="text-slate-300 font-mono">pass: Exam@123</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Login Form Column -->
+      <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+        <div class="max-w-md w-full mx-auto space-y-6">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-[#1d8ece]">Account Authentication</span>
+            <h2 class="text-2xl font-extrabold text-[#193242] mt-1">Sign In to Your Session</h2>
+          </div>
+
+          <div id="login-error-box" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium rtl-fa text-right"></div>
+
+          <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+            <div>
+              <label for="login-username" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                Username / نام کاربری
+              </label>
+              <input
+                id="login-username"
+                type="text"
+                required
+                autocomplete="username"
+                placeholder="Enter username (e.g. candidate1 or admin)"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#1d8ece] focus:ring-2 focus:ring-[#1d8ece]/20 outline-none text-slate-800 font-medium bg-slate-50/40"
+              />
+            </div>
+
+            <div>
+              <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                Password / رمز عبور
+              </label>
+              <input
+                id="login-password"
+                type="password"
+                required
+                autocomplete="current-password"
+                placeholder="Enter password"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-[#1d8ece] focus:ring-2 focus:ring-[#1d8ece]/20 outline-none text-slate-800 font-medium bg-slate-50/40"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-xl bg-[#1d8ece] hover:bg-[#1676ad] text-white font-extrabold uppercase tracking-wider text-sm shadow-md hover:shadow-lg transition cursor-pointer"
+            >
+              Login / ورود به سامانه
+            </button>
+          </form>
+
+          <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 rtl-fa">
+            <span>دسترسی چند-ادمین و مدیریت کاربران در پنل ادمین فعال است.</span>
+            <button type="button" onclick="openHostingGuideModal()" class="text-[#1d8ece] hover:underline font-bold cursor-pointer">
+              راهنمای هاست و اشتراک‌گذاری
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 1: CANDIDATE SECTION SELECTION & START SCREEN
+  ========================================================== -->
+  <div id="view-welcome" class="hidden flex-1 flex items-center justify-center p-4 sm:p-8">
+    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-lg border border-[#d5dce2] overflow-hidden">
+      <!-- Top Banner -->
+      <div class="bg-[#193242] text-white px-6 sm:px-10 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="welcome-company-logo" class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0 overflow-hidden">
+            <svg class="w-7 h-7 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-semibold tracking-wider uppercase mb-1 text-sky-200">
+              <span id="welcome-company-name">Elmino Assessment Hub</span> • CEnT-S Format
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-wide">SELECT SECTIONS & START EXAM</h1>
+            <p class="text-slate-300 text-xs sm:text-sm mt-0.5">
+              Signed in as: <strong id="welcome-user-display" class="text-white">Candidate</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="btn-open-admin-from-welcome"
+            onclick="openAdminPortal()"
+            class="hidden rtl-fa inline-flex items-center justify-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs shadow transition cursor-pointer"
+          >
+            <span>پنل ادمین و گزارش‌ها</span>
+          </button>
+          <button
+            onclick="logoutUser()"
+            class="rtl-fa inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-white font-semibold px-3.5 py-2 rounded-xl text-xs transition cursor-pointer"
+          >
+            <span>خروج</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 sm:p-10 space-y-6">
+        <!-- Section Selection Instruction Banner -->
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#193242]">
+              Tick the Sections You Want to Take (Select 1 or More)
+            </h2>
+            <div class="flex items-center gap-2 text-xs font-semibold">
+              <button type="button" onclick="selectAllSections(true)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+                Select All
+              </button>
+              <button type="button" onclick="selectFirstNSections(3)" class="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#1d8ece] cursor-pointer">
+                First 3 Sections
+              </button>
+              <button type="button" onclick="selectAllSections(false)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer">
+                Clear All
+              </button>
+            </div>
+          </div>
+
+          <p class="text-sm text-slate-600 leading-relaxed bg-sky-50/70 border border-sky-200/80 rounded-xl p-4">
+            Choose which CEnT-S sections you wish to complete in this attempt. Only ticked sections will be presented in your exam and evaluated on your final scorecard. Each selected section runs on its own timer; once completed or expired, you <strong>cannot</strong> return to previous sections or carry over remaining time.
+          </p>
+
+          <!-- Automatic Shuffle Notice (Always ON by default, no toggle) -->
+          <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-[#1d8ece]/15 text-[#1d8ece] font-extrabold flex items-center justify-center shrink-0">↻</span>
+              <span>
+                <strong>Default Shuffling Active:</strong> Question order within each section and answer choices (A–E) are automatically randomized on every attempt.
+              </span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#193242] text-white text-[11px] font-bold shrink-0">AUTO-SHUFFLE ON</span>
+          </div>
+
+          <!-- Section Selection Table -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-[#dce6f2] text-slate-800 uppercase text-xs font-extrabold tracking-wider">
+                  <th class="py-3 px-4 border-b border-slate-300 w-14 text-center">Take</th>
+                  <th class="py-3 px-4 border-b border-slate-300">Sections</th>
+                  <th class="py-3 px-4 border-b border-slate-300 text-center">Questions</th>
+                  <th class="py-3 px-4 border-b border-slate-300 text-center">Duration (Minutes)</th>
+                </tr>
+              </thead>
+              <tbody id="welcome-sections-tbody" class="divide-y divide-slate-200 bg-white">
+                <!-- Populated dynamically -->
+              </tbody>
+              <tfoot>
+                <tr class="bg-slate-100 font-extrabold text-slate-900">
+                  <td class="py-3 px-4 text-center" id="welcome-selected-count">6/6</td>
+                  <td class="py-3 px-4">SELECTED TOTAL</td>
+                  <td id="welcome-total-q" class="py-3 px-4 text-center">65</td>
+                  <td id="welcome-total-min" class="py-3 px-4 text-center">140 min</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Start CTA -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+          <div class="text-xs text-slate-500">
+            Click an already-selected choice (A–E) to clear it and leave the question <strong>Unanswered</strong>.
+          </div>
+          <button
+            id="btn-start-exam"
+            onclick="startExam()"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#1d8ece] hover:bg-[#1676ad] disabled:opacity-40 disabled:pointer-events-none text-white font-extrabold tracking-wide uppercase text-sm shadow-md hover:shadow-lg transition cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>Start Selected Exam</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: OFFICIAL CEnT-S EXAM INTERFACE
+  ========================================================== -->
+  <div id="view-exam" class="hidden flex-1 flex flex-col min-h-screen select-none">
+    <!-- Top Header Bar -->
+    <header class="w-full max-w-[1400px] mx-auto px-4 lg:px-8 pt-3 pb-2 flex items-center justify-between gap-4">
+      <!-- Left: Candidate Avatar, Name & Logo -->
+      <div class="flex items-center gap-3 w-[240px] shrink-0">
+        <div class="w-10 h-10 rounded-full bg-[#193242] text-white font-bold text-sm flex items-center justify-center shadow-sm border-2 border-white" id="candidate-avatar">
+          CT
+        </div>
+        <div class="truncate">
+          <div id="header-candidate-name" class="text-sm font-semibold text-slate-800 leading-tight truncate">Candidate Test</div>
+          <div id="header-company-sub" class="text-[11px] text-slate-500 truncate">Elmino Assessment Hub</div>
+        </div>
+      </div>
+
+      <!-- Center-Left aligned above Question Card: Bold CENT-S title + Proctoring Pill -->
+      <div class="flex-1 max-w-[780px] flex items-center justify-between gap-3">
+        <div class="text-2xl sm:text-[1.75rem] font-extrabold tracking-[0.07em] text-[#1e293b]">
+          CENT-S
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="proctor-warning-badge" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-slate-300 text-xs font-semibold text-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-500" id="proctor-status-dot"></span>
+            <span id="proctor-violation-text">Focus & Fullscreen Monitored (0 warnings)</span>
+          </span>
+
+          <button
+            onclick="requestExamFullscreen()"
+            title="Enter Fullscreen Mode"
+            class="text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white/80 hover:bg-white border border-slate-300/80 px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+          >
+            ⛶ Fullscreen
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Spacer matching Right Sidebar -->
+      <div class="hidden lg:block w-[230px] shrink-0 text-right">
+        <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Proctored Session</span>
+      </div>
+    </header>
+
+    <!-- Mobile Compact Bar -->
+    <div class="lg:hidden px-4 pb-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-lg border border-slate-300 shadow-sm text-xs font-bold text-[#193242]">
+        <span>⏱</span>
+        <span id="mobile-timer-display">30:00</span>
+        <span class="text-slate-300">|</span>
+        <span id="mobile-answered-display" class="text-[#1d8ece]">0/10</span>
+      </div>
+      <button onclick="promptEndSection()" class="bg-[#6c92b4] hover:bg-[#547a9c] text-white text-xs font-bold uppercase px-3 py-1.5 rounded-lg shadow-sm">
+        End Section
+      </button>
+    </div>
+
+    <!-- Main 3-Column Exam Workspace -->
+    <main class="flex-1 w-full max-w-[1400px] mx-auto px-4 lg:px-8 pb-6 flex flex-col lg:flex-row items-stretch justify-between gap-6">
+
+      <!-- 1. LEFT SIDEBAR: Selected Sections Stack & Active Question Grid -->
+      <aside class="w-full lg:w-[225px] shrink-0 flex flex-col gap-2.5 order-2 lg:order-1">
+        <div id="left-sections-stack" class="flex flex-col gap-2">
+          <!-- Rendered dynamically -->
+        </div>
+      </aside>
+
+      <!-- 2. CENTER QUESTION CARD with Left/Right Edge Chevrons -->
+      <section class="flex-1 max-w-[780px] mx-auto w-full flex items-center justify-center relative order-1 lg:order-2">
+        <div class="w-full bg-white rounded-[14px] shadow-[0_6px_24px_rgba(15,23,42,0.06)] border border-[#d5dce2] relative flex flex-col h-[74vh] min-h-[520px] max-h-[760px]">
+
+          <!-- Left Chevron `<` -->
+          <button
+            id="btn-prev-q"
+            onclick="navigateQuestion(-1)"
+            aria-label="Previous question"
+            class="absolute left-1.5 top-1/2 -translate-y-1/2 z-20 w-9 h-12 rounded-lg flex items-center justify-center text-slate-700 hover:bg-slate-100 disabled:opacity-20 disabled:pointer-events-none transition cursor-pointer"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+
+          <!-- Right Chevron `>` -->
+          <button
+            id="btn-next-q"
+            onclick="navigateQuestion(1)"
+            aria-label="Next question"
+            class="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 w-9 h-12 rounded-lg flex items-center justify-center text-slate-700 hover:bg-slate-100 disabled:opacity-20 disabled:pointer-events-none transition cursor-pointer"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+
+          <!-- Scrollable Interior Content -->
+          <div id="question-scroll-box" onscroll="checkQuestionScroll()" class="cents-scroll flex-1 overflow-y-auto px-10 sm:px-14 py-7 mr-1.5 my-1.5 select-text">
+            <!-- Top Row: Question Number (01) + Clear & Bookmark Circle -->
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="flex items-baseline gap-3">
+                <span id="q-number-badge" class="text-[2rem] leading-none font-extrabold text-[#1d70b8] tracking-tight">01</span>
+                <span id="q-section-pill" class="text-[11px] font-semibold uppercase tracking-wider text-slate-400"></span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button
+                  id="btn-clear-answer"
+                  onclick="clearCurrentAnswer()"
+                  class="hidden text-xs font-medium text-slate-500 hover:text-rose-600 underline underline-offset-2 cursor-pointer transition"
+                >
+                  Clear answer
+                </button>
+                <button
+                  id="btn-flag-q"
+                  onclick="toggleFlagCurrentQuestion()"
+                  title="Flag / Bookmark question for review in this section"
+                  class="w-6 h-6 rounded-full border-2 border-slate-500 flex items-center justify-center transition cursor-pointer hover:border-amber-500"
+                >
+                  <span id="flag-inner-dot" class="w-3 h-3 rounded-full bg-amber-500 hidden"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Question Stem + SVG / Image -->
+            <div id="q-stem-container" class="q-content-zoom text-[#1e293b] space-y-3 mb-7"></div>
+
+            <!-- Options A - E -->
+            <div id="q-options-container" class="q-content-zoom space-y-3.5 pb-6"></div>
+          </div>
+
+          <!-- Bottom Subtle Scroll Hint -->
+          <div id="scroll-more-hint" class="hidden py-2 text-center border-t border-slate-100 text-xs font-medium text-slate-500 bg-white/95 rounded-b-[14px]">
+            Scroll to view full content ↓
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RIGHT SIDEBAR: Circular Timer & Answered Counter + Utility Buttons -->
+      <aside class="hidden lg:flex w-[230px] shrink-0 flex-col items-center justify-between py-4 order-3">
+        <div class="flex flex-col items-center mt-6">
+          <div class="relative w-[200px] h-[200px] flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="82" fill="none" stroke="#dce2e8" stroke-width="18" />
+              <circle
+                id="svg-timer-arc"
+                cx="100"
+                cy="100"
+                r="82"
+                fill="none"
+                stroke="#193242"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-dasharray="515.22"
+                stroke-dashoffset="0"
+                class="transition-all duration-500"
+              />
+              <circle cx="100" cy="100" r="68" fill="none" stroke="#e7edf2" stroke-width="8" />
+              <circle
+                id="svg-answered-arc"
+                cx="100"
+                cy="100"
+                r="68"
+                fill="none"
+                stroke="#1d8ece"
+                stroke-width="8"
+                stroke-linecap="round"
+                stroke-dasharray="427.26"
+                stroke-dashoffset="427.26"
+                class="transition-all duration-300"
+              />
+            </svg>
+
+            <!-- 12 o'clock Stacked Indicator Dots -->
+            <div class="absolute top-[1px] left-1/2 -translate-x-1/2 flex flex-col items-center gap-[3px] pointer-events-none">
+              <span class="w-4 h-3 rounded-full bg-[#193242] shadow-sm"></span>
+              <span class="w-4 h-3 rounded-full bg-[#1d8ece] shadow-sm"></span>
+            </div>
+
+            <!-- Center Readout -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <div id="desktop-timer-display" class="text-[1.85rem] font-bold tracking-tight text-[#193242] leading-tight tabular-nums">
+                30:00
+              </div>
+              <div id="desktop-answered-display" class="text-[1.5rem] font-bold text-[#1d8ece] leading-tight mt-0.5 tabular-nums">
+                0/10
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 space-y-2 text-sm text-slate-700 font-medium self-start pl-5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#193242] inline-block shrink-0"></span>
+              <span>Section time</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#1d8ece] inline-block shrink-0"></span>
+              <span>Answered questions</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-Right Square Utility Buttons (Hand & Settings Gear) -->
+        <div class="flex items-center gap-3 self-end pr-2">
+          <button
+            onclick="openSectionInfoModal()"
+            title="Exam Instructions & Proctoring Rules"
+            class="w-12 h-12 rounded-xl bg-white hover:bg-slate-50 border border-[#cfd8e0] shadow-sm flex items-center justify-center text-slate-600 hover:text-slate-900 transition cursor-pointer"
+          >
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18 8.5a1.5 1.5 0 0 0-1.5 1.5v3h-.5V5.5a1.5 1.5 0 0 0-3 0V13h-.5V4a1.5 1.5 0 0 0-3 0v9h-.5V6.5a1.5 1.5 0 0 0-3 0v10.2l-2.32-2.32a1.6 1.6 0 0 0-2.26 2.26l4.95 4.95c1.3 1.3 3.06 2.01 4.9 2.01h2.23c3.59 0 6.5-2.91 6.5-6.5V10A1.5 1.5 0 0 0 18 8.5Z"/>
+            </svg>
+          </button>
+          <button
+            onclick="openDisplaySettingsModal()"
+            title="Display Font Size Settings"
+            class="w-12 h-12 rounded-xl bg-white hover:bg-slate-50 border border-[#cfd8e0] shadow-sm flex items-center justify-center text-slate-700 hover:text-slate-950 transition cursor-pointer"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       VIEW 3: OFFICIAL TEST RESULTS SCORECARD & REVIEW
+  ========================================================== -->
+  <div id="view-results" class="hidden flex-1 bg-[#eef1f5] min-h-screen flex flex-col justify-between p-6 sm:p-12">
+    <div class="w-full max-w-5xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8">
+        <div>
+          <h1 class="text-3xl sm:text-[2.4rem] font-bold text-[#1e293b] tracking-tight">Test results</h1>
+          <div id="results-violation-summary" class="text-xs font-semibold text-slate-600 mt-1"></div>
+        </div>
+        <div id="results-candidate-tag" class="text-sm font-medium text-slate-500"></div>
+      </div>
+
+      <div class="bg-[#eef1f5] overflow-x-auto">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b border-slate-300 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-700">
+              <th class="py-3.5 px-3 w-1/2">SECTIONS</th>
+              <th class="py-3.5 px-3 text-center">CORRECT</th>
+              <th class="py-3.5 px-3 text-center">INCORRECT</th>
+              <th class="py-3.5 px-3 text-center">UNANSWERED</th>
+            </tr>
+          </thead>
+          <tbody id="results-table-body" class="divide-y divide-slate-200/90 text-sm sm:text-[0.98rem] font-medium text-slate-800"></tbody>
+          <tfoot>
+            <tr class="bg-[#d8e5ec] font-bold text-slate-900 text-sm sm:text-base">
+              <td class="py-3.5 px-4 rounded-l-md uppercase tracking-wide">TOTAL</td>
+              <td id="res-total-correct" class="py-3.5 px-3 text-center">0</td>
+              <td id="res-total-incorrect" class="py-3.5 px-3 text-center">0</td>
+              <td id="res-total-unanswered" class="py-3.5 px-3 text-center rounded-r-md">0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3 no-print">
+        <button
+          onclick="toggleDetailedReview()"
+          class="px-4 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer flex items-center gap-2"
+        >
+          <span id="btn-review-label">Show Detailed Answer Key & Review</span>
+        </button>
+        <button
+          onclick="window.print()"
+          class="px-4 py-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          Print / Save PDF Scorecard
+        </button>
+      </div>
+
+      <div id="detailed-review-panel" class="hidden mt-6 space-y-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm"></div>
+    </div>
+
+    <div class="w-full max-w-5xl mx-auto mt-12 pt-6 border-t border-slate-300/70 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+      <div class="flex items-center gap-4">
+        <div class="relative w-12 h-12 flex items-center justify-center shrink-0">
+          <svg class="w-12 h-12 -rotate-90" viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="20" fill="none" stroke="#cbd5e1" stroke-width="4" />
+            <circle id="results-exit-arc" cx="24" cy="24" r="20" fill="none" stroke="#64748b" stroke-width="4" stroke-dasharray="125.66" stroke-dashoffset="0" />
+          </svg>
+          <span id="results-exit-timer" class="absolute text-[11px] font-bold text-slate-700 tabular-nums">05:00</span>
+        </div>
+        <span class="text-xs sm:text-sm text-slate-600 font-medium">
+          The page will close automatically when the timer runs out.
+        </span>
+      </div>
+
+      <button
+        onclick="exitToHome()"
+        class="px-6 py-2.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-sm flex items-center gap-2 transition cursor-pointer"
+      >
+        <span>EXIT</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 4: FULL ADMIN PORTAL (Analytics, Questions, Users, Branding, Hosting)
+  ========================================================== -->
+  <div id="view-admin" class="hidden flex-1 bg-[#eef2f6] min-h-screen flex flex-col rtl-fa">
+    <!-- Admin Top Header -->
+    <header class="bg-[#193242] text-white px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 shadow">
+      <div class="flex items-center gap-3.5">
+        <div id="admin-header-logo" class="w-11 h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center overflow-hidden shrink-0">
+          <svg class="w-6 h-6 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-base sm:text-lg font-extrabold">پنل مدیریت جامع آزمون و گزارش‌گیری (Admin Portal)</div>
+          <div class="text-xs text-slate-300">
+            ادمین فعال: <strong id="admin-active-user" class="text-amber-300">admin</strong> • مدیریت کاربران، سوالات، نتایج داوطلبان و هویت بصری
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="exitToHome()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold cursor-pointer">
+          نمایش محیط انتخاب سکشن / آزمون
+        </button>
+        <button onclick="openHostingGuideModal()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer">
+          راهنمای هاست و لینک‌دهی
+        </button>
+        <button onclick="logoutUser()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold cursor-pointer">
+          خروج از حساب
+        </button>
+      </div>
+    </header>
+
+    <!-- Admin Tabs Navigation -->
+    <div class="bg-white border-b border-slate-200 px-4 sm:px-8 flex flex-wrap gap-2 py-2.5">
+      <button id="admin-tab-attempts" onclick="switchAdminTab('attempts')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#193242] text-white cursor-pointer">
+        📊 کارنامه و عملکرد داوطلبان
+      </button>
+      <button id="admin-tab-questions" onclick="switchAdminTab('questions')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+        📝 ویرایش سوالات و تایم سکشن‌ها
+      </button>
+      <button id="admin-tab-users" onclick="switchAdminTab('users')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+        👥 کاربران، رمز عبور و چند-ادمین
+      </button>
+      <button id="admin-tab-branding" onclick="switchAdminTab('branding')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+        🏢 لوگو، نام مجموعه و تنظیمات نظارت
+      </button>
+    </div>
+
+    <!-- Admin Content Area -->
+    <div class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-8 space-y-6">
+
+      <!-- TAB 1: CANDIDATE ATTEMPTS & ANALYTICS -->
+      <div id="admin-panel-attempts" class="space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#193242]">گزارش کامل شرکت‌کنندگان و وضعیت تخلف/خروج از صفحه</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">مشاهده تعداد درست، غلط و نزده هر سکشن، زمان صرف‌شده، اخطارهای خروج از تب/تمام‌صفحه و پاسخ تک‌تک سوالات</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="exportAttemptsJson()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">
+              دانلود گزارش‌ها (JSON)
+            </button>
+            <button onclick="clearAllAttempts()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">
+              پاک کردن تاریخچه تلاش‌ها
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-attempts-list" class="space-y-4"></div>
+      </div>
+
+      <!-- TAB 2: QUESTION & SECTION EDITOR -->
+      <div id="admin-panel-questions" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="text-xs font-bold text-slate-700">انتخاب سکشن:</label>
+            <select id="admin-section-select" onchange="renderAdminSectionEditor()" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold text-slate-800"></select>
+
+            <label class="text-xs font-bold text-slate-700 mr-2">تایم سکشن (دقیقه):</label>
+            <input id="admin-section-duration" type="number" min="1" max="240" onchange="updateAdminSectionDuration()" class="w-20 px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold text-center" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="addNewQuestionToAdminSection()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+              + افزودن سوال جدید
+            </button>
+            <button onclick="exportExamJson()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">
+              Export بانک سوالات
+            </button>
+            <label class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
+              Import سوالات
+              <input type="file" accept=".json" onchange="importExamJson(event)" class="hidden" />
+            </label>
+            <button onclick="resetDefaultExamData()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer">
+              بازگردانی ۶۵ سوال اصلی
+            </button>
+            <button onclick="saveAdminExamChanges()" class="px-5 py-2 rounded-xl bg-[#1d8ece] hover:bg-[#1676ad] text-white text-xs font-bold shadow cursor-pointer">
+              ذخیره تغییرات سوالات
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-questions-list" class="space-y-4"></div>
+      </div>
+
+      <!-- TAB 3: USER & MULTI-ADMIN MANAGEMENT -->
+      <div id="admin-panel-users" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+          <h3 class="text-base font-extrabold text-[#193242]">ایجاد حساب کاربری جدید (داوطلب یا همکار ادمین)</h3>
+          <form onsubmit="createUserAccount(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">نام کامل</label>
+              <input id="new-user-fullname" type="text" required placeholder="مثلا: سارا محمدی" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">نام کاربری (Username)</label>
+              <input id="new-user-username" type="text" required dir="ltr" placeholder="e.g. sara.m" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">رمز عبور (Password)</label>
+              <input id="new-user-password" type="text" required dir="ltr" placeholder="e.g. Pass@2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">سطح دسترسی</label>
+              <select id="new-user-role" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+                <option value="candidate">داوطلب آزمون (Candidate)</option>
+                <option value="admin">ادمین / همکار (Admin)</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold cursor-pointer">
+              + ایجاد حساب
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="px-6 py-4 border-b border-slate-200 font-extrabold text-[#193242] text-sm">
+            لیست حساب‌های کاربری تعریف‌شده (امکان تغییر نقش به ادمین یا ویرایش رمز عبور)
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-right border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs font-extrabold">
+                  <th class="py-3 px-4">نام کامل</th>
+                  <th class="py-3 px-4">نام کاربری</th>
+                  <th class="py-3 px-4">رمز عبور</th>
+                  <th class="py-3 px-4">نقش</th>
+                  <th class="py-3 px-4 text-center">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="admin-users-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: COMPANY BRANDING & PROCTORING SETTINGS -->
+      <div id="admin-panel-branding" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5 max-w-3xl">
+          <h3 class="text-base font-extrabold text-[#193242]">هویت بصری مجموعه (لوگو و نام) و تنظیمات نظارت آزمون</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">نام شرکت / موسسه / مرکز آموزشی</label>
+              <input id="brand-company-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">حداکثر اخطار خروج از تب/صفحه قبل از ثبت خودکار</label>
+              <input id="brand-max-violations" type="number" min="1" max="20" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-center" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <div id="brand-logo-preview" class="w-16 h-16 rounded-2xl bg-slate-100 border border-slate-300 flex items-center justify-center overflow-hidden"></div>
+            <div class="space-y-1.5">
+              <div class="text-xs font-bold text-slate-700">آپلود لوگوی شرکت یا موسسه</div>
+              <div class="flex items-center gap-2">
+                <label class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">
+                  انتخاب فایل لوگو (PNG / JPG / SVG)
+                  <input type="file" accept="image/*" onchange="uploadCompanyLogo(event)" class="hidden" />
+                </label>
+                <button type="button" onclick="clearCompanyLogo()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                  حذف لوگو
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex justify-end">
+            <button onclick="saveBrandingSettings()" class="px-6 py-2.5 rounded-xl bg-[#193242] hover:bg-[#10222e] text-white text-sm font-bold cursor-pointer">
+              ذخیره تنظیمات مجموعه و نظارت
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PROCTORING WARNING MODAL (Tab Switch / Window Blur / Fullscreen Exit)
+  ========================================================== -->
+  <div id="modal-proctor-warning" class="hidden fixed inset-0 z-[70] bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4 rtl-fa">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-rose-500 space-y-4 text-right">
+      <div class="flex items-center gap-3 text-rose-700">
+        <div class="w-11 h-11 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-xl shrink-0">!</div>
+        <div>
+          <h3 class="text-lg font-extrabold">هشدار نظارت آزمون (Proctoring Warning)</h3>
+          <div id="proctor-modal-count" class="text-xs font-bold text-rose-600">اخطار شماره ۱</div>
+        </div>
+      </div>
+
+      <p id="proctor-modal-reason" class="text-sm text-slate-700 leading-relaxed font-medium">
+        شما از صفحه یا تب آزمون خارج شدید یا حالت تمام‌صفحه را ترک کردید. این رویداد در کارنامه نظارتی شما ثبت شد.
+      </p>
+
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button onclick="requestExamFullscreen()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer">
+          ورود مجدد به تمام‌صفحه
+        </button>
+        <button onclick="closeModal('modal-proctor-warning')" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow cursor-pointer">
+          متوجه شدم، ادامه آزمون
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OTHER MODALS: END SECTION, INFO, DISPLAY SETTINGS, HOSTING GUIDE
+  ========================================================== -->
+  <div id="modal-end-section" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center gap-3 text-[#193242]">
+        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg shrink-0">!</div>
+        <h3 id="end-modal-title" class="text-lg font-extrabold">Confirm End of Section</h3>
+      </div>
+      <p id="end-modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div id="end-modal-stats" class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 flex justify-between"></div>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button onclick="closeModal('modal-end-section')" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold cursor-pointer">
+          Cancel
+        </button>
+        <button onclick="confirmAdvanceSection()" class="px-5 py-2 rounded-lg bg-[#1d8ece] hover:bg-[#1676ad] text-white text-sm font-bold shadow cursor-pointer">
+          Confirm & Continue
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-section-info" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-[#193242]">CEnT-S Section & Proctoring Rules</h3>
+        <button onclick="closeModal('modal-section-info')" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+      <div class="text-sm text-slate-600 space-y-3 leading-relaxed">
+        <p>• <strong>Strict Section Timing:</strong> Each selected section has its own countdown timer. Unused time does not carry over.</p>
+        <p>• <strong>No Backward Section Navigation:</strong> Completed sections lock immediately upon expiration or manual confirmation.</p>
+        <p>• <strong>Default Shuffling:</strong> Questions and answer options (A–E) are shuffled automatically.</p>
+        <p>• <strong>Proctoring Alerts:</strong> Switching tabs, leaving the window, or exiting fullscreen triggers a warning and logs a violation.</p>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button onclick="closeModal('modal-section-info')" class="px-5 py-2 rounded-lg bg-[#193242] text-white text-sm font-bold cursor-pointer">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-settings" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-[#193242]">Display Font Size</h3>
+        <button onclick="closeModal('modal-settings')" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Question Text Size</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="setFontScale('normal')" id="font-btn-normal" class="py-2 rounded-lg border text-sm font-semibold cursor-pointer bg-[#193242] text-white border-[#193242]">Normal</button>
+          <button onclick="setFontScale('large')" id="font-btn-large" class="py-2 rounded-lg border text-sm font-semibold cursor-pointer bg-white text-slate-700 border-slate-300">Large</button>
+          <button onclick="setFontScale('xlarge')" id="font-btn-xlarge" class="py-2 rounded-lg border text-sm font-semibold cursor-pointer bg-white text-slate-700 border-slate-300">Extra Large</button>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button onclick="closeModal('modal-settings')" class="px-5 py-2 rounded-lg bg-[#193242] text-white text-sm font-bold cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hosting & Sharing Guide Modal (Persian) -->
+  <div id="modal-hosting-guide" class="hidden fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4 rtl-fa">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] shadow-2xl border border-slate-200 flex flex-col overflow-hidden text-right">
+      <div class="bg-[#193242] text-white px-6 py-4 flex items-center justify-between">
+        <h3 class="text-lg font-extrabold">راهنمای گام‌به‌گام اجرا، هاستینگ و اشتراک‌گذاری با داوطلبان</h3>
+        <button onclick="closeModal('modal-hosting-guide')" class="text-slate-300 hover:text-white text-xl font-bold cursor-pointer">&times;</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
+        <div class="p-4 rounded-xl bg-sky-50 border border-sky-200 space-y-1.5">
+          <div class="font-extrabold text-[#193242]">۱. چطور این فایل را آنلاین و قابل دسترس کنید؟ (بدون نیاز به دانش برنامه‌نویسی)</div>
+          <p>• <strong>Netlify Drop (سریع‌ترین راه رایگان):</strong> فایل <code>index.html</code> را ذخیره کنید و مستقیم داخل بخش Drop سایت Netlify بکشید تا یک لینک اینترنتی آماده بگیرید.</p>
+          <p>• <strong>GitHub Pages یا Vercel:</strong> فایل را در یک مخزن (Repository) قرار دهید و با GitHub Pages یا Vercel منتشر کنید.</p>
+          <p>• <strong>هاست اشتراکی یا ساب‌دامین شرکت:</strong> فایل را در پوشه <code>public_html</code> یا زیرپوشه <code>exam/</code> آپلود کنید تا لینک <code>https://yourcompany.com/exam</code> ساخته شود.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1.5">
+          <div class="font-extrabold text-amber-950">۲. دادن یوزرنیم و پسورد به متقاضیان و همکاران ادمین</div>
+          <p>• وارد حساب <strong>ادمین</strong> شوید و در تب <strong>«کاربران، رمز عبور و چند-ادمین»</strong> برای هر متقاضی یوزرنیم و پسورد اختصاصی بسازید یا همکار خود را با نقش <strong>Admin</strong> اضافه کنید.</p>
+          <p>• لینک سایت به همراه یوزرنیم و پسورد هر داوطلب را برای او ارسال کنید.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="font-extrabold text-slate-900">۳. نکته مهم درباره ذخیره‌سازی داده‌ها در مرورگرها</div>
+          <p>• در نسخه کلاینت‌محور، تغییرات سوالات، کاربران و کارنامه‌ها در <code>localStorage</code> همان مرورگر ذخیره می‌شوند. برای انتقال بین دستگاه‌ها یا همکاران از دکمه‌های <strong>Export / Import JSON</strong> استفاده کنید و در صورت نیاز به دیتابیس مرکزی آنلاین، می‌توان آن را به Supabase یا Firebase متصل کرد.</p>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button onclick="closeModal('modal-hosting-guide')" class="px-5 py-2 rounded-xl bg-[#193242] text-white text-sm font-bold cursor-pointer">بستن راهنما</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: DIAGRAMS, 65-QUESTION BANK, AUTH, PROCTORING & ADMIN
+  ========================================================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. INLINE SVG DIAGRAMS
+    // ---------------------------------------------------------
+    function buildMathQ10Svg() {
+      return `
+      <div class="my-4 flex justify-center">
+        <svg viewBox="0 0 380 155" class="w-full max-w-[360px] h-auto">
+          <rect x="15" y="15" width="350" height="125" fill="#ffffff" stroke="#111827" stroke-width="3"/>
+          <line x1="140" y1="15" x2="140" y2="140" stroke="#111827" stroke-width="3"/>
+          <text x="77.5" y="86" text-anchor="middle" font-family="Cambria Math, Georgia, serif" font-size="28" fill="#111827">4</text>
+          <text x="250" y="86" text-anchor="middle" font-family="Cambria Math, Georgia, serif" font-style="italic" font-size="28" fill="#111827">x</text>
+        </svg>
+      </div>`;
+    }
+
+    function buildMathQ15Svg() {
+      const ox = 20 + 3 * 64;
+      const oy = 18 + 4.5 * 32;
+      const sx = 64, sy = 32;
+      const mapX = x => (ox + x * sx).toFixed(1);
+      const mapY = y => (oy - y * sy).toFixed(1);
+
+      let grid = '';
+      for (let x = -2; x <= 3; x++) {
+        if (x === 0) continue;
+        grid += `<line x1="${mapX(x)}" y1="${mapY(4.5)}" x2="${mapX(x)}" y2="${mapY(-7.5)}" stroke="#d1d5db" stroke-width="1"/>`;
+        grid += `<text x="${Number(mapX(x)) - 6}" y="${Number(mapY(0)) + 16}" font-size="12" fill="#374151">${x < 0 ? '−' + Math.abs(x) : x}</text>`;
+      }
+      for (let y = -7; y <= 4; y++) {
+        if (y === 0) continue;
+        grid += `<line x1="${mapX(-3)}" y1="${mapY(y)}" x2="${mapX(4)}" y2="${mapY(y)}" stroke="#d1d5db" stroke-width="1"/>`;
+        grid += `<text x="${Number(mapX(0)) - 8}" y="${Number(mapY(y)) + 4}" text-anchor="end" font-size="12" fill="#374151">${y < 0 ? '−' + Math.abs(y) : y}</text>`;
+      }
+
+      let fPts = [];
+      for (let x = -3; x <= 4.001; x += 0.1) {
+        const y = Math.pow(5, x / 4) - 5;
+        fPts.push(`${mapX(x)},${mapY(y)}`);
+      }
+
+      let gPts = [];
+      for (let x = -1.72; x <= 3.12; x += 0.04) {
+        const y = x * x * x - 2 * x * x - 2 * x;
+        if (y >= -7.6 && y <= 4.6) {
+          gPts.push(`${mapX(x)},${mapY(y)}`);
+        }
+      }
+
+      return `
+      <div class="my-4 flex justify-center">
+        <svg viewBox="0 0 490 415" class="w-full max-w-[540px] h-auto bg-white rounded">
+          <defs>
+            <clipPath id="clip-math15">
+              <rect x="${mapX(-3)}" y="${mapY(4.5)}" width="${7 * sx}" height="${12 * sy}" />
+            </clipPath>
+          </defs>
+          ${grid}
+          <line x1="${mapX(-3)}" y1="${mapY(0)}" x2="${mapX(4)}" y2="${mapY(0)}" stroke="#1f2937" stroke-width="1.8"/>
+          <polyline points="${Number(mapX(4))-7},${Number(mapY(0))-5} ${mapX(4)},${mapY(0)} ${Number(mapX(4))-7},${Number(mapY(0))+5}" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+          <line x1="${mapX(0)}" y1="${mapY(-7.5)}" x2="${mapX(0)}" y2="${mapY(4.5)}" stroke="#1f2937" stroke-width="1.8"/>
+          <polyline points="${Number(mapX(0))-5},${Number(mapY(4.5))+7} ${mapX(0)},${mapY(4.5)} ${Number(mapX(0))+5},${Number(mapY(4.5))+7}" fill="none" stroke="#1f2937" stroke-width="1.8"/>
+          <text x="${Number(mapX(0)) - 8}" y="${Number(mapY(0)) + 16}" text-anchor="end" font-size="12" fill="#374151">0</text>
+          <g clip-path="url(#clip-math15)">
+            <polyline points="${fPts.join(' ')}" fill="none" stroke="#111827" stroke-width="2.5" stroke-dasharray="7,5"/>
+            <polyline points="${gPts.join(' ')}" fill="none" stroke="#a61b1b" stroke-width="2.6"/>
+          </g>
+          <text x="${mapX(-2.55)}" y="${mapY(-4.15)}" font-size="14" font-weight="600" fill="#111827">f</text>
+          <text x="${mapX(-1.53)}" y="${mapY(-6.55)}" font-size="14" font-weight="600" fill="#a61b1b">g</text>
+        </svg>
+      </div>`;
+    }
+
+    function buildLogicQ03Svg() {
+      const topY = 22, botY = 262, leftX = 58, rightX = 415;
+      const yPos = val => botY - val * 8;
+
+      let grid = '';
+      for (let v = 0; v <= 30; v += 3) {
+        const y = yPos(v);
+        grid += `<line x1="${leftX}" y1="${y}" x2="${rightX}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+        grid += `<text x="${leftX - 10}" y="${y + 4}" text-anchor="end" font-size="11.5" fill="#475569">${v}</text>`;
+      }
+
+      const weeks = [
+        { label: 'Week 1', math: 15, sci: 6, hist: 9, cx: 125 },
+        { label: 'Week 2', math: 12, sci: 6, hist: 12, cx: 236 },
+        { label: 'Week 3', math: 9,  sci: 6, hist: 15, cx: 347 }
+      ];
+
+      let bars = '';
+      weeks.forEach(w => {
+        const bw = 48;
+        const x = w.cx - bw / 2;
+        const yMath = yPos(w.math);
+        const ySci = yPos(w.math + w.sci);
+        const yHist = yPos(w.math + w.sci + w.hist);
+        bars += `
+          <rect x="${x}" y="${yMath}" width="${bw}" height="${w.math * 8}" fill="#0f172a"/>
+          <rect x="${x}" y="${ySci}" width="${bw}" height="${w.sci * 8}" fill="#b0b5ba"/>
+          <rect x="${x}" y="${yHist}" width="${bw}" height="${w.hist * 8}" fill="url(#diag-hatch)"/>
+          <text x="${w.cx}" y="${botY + 20}" text-anchor="middle" font-size="13" font-weight="500" fill="#334155">${w.label}</text>
+        `;
+      });
+
+      return `
+      <div class="my-4 flex justify-center">
+        <svg viewBox="0 0 515 295" class="w-full max-w-[530px] h-auto bg-white rounded">
+          <defs>
+            <pattern id="diag-hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+              <rect width="8" height="8" fill="#f8fafc"/>
+              <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="5"/>
+            </pattern>
+          </defs>
+          ${grid}
+          <line x1="${leftX}" y1="${botY}" x2="${rightX}" y2="${botY}" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text transform="translate(16, 142) rotate(-90)" text-anchor="middle" font-size="12.5" fill="#475569">Number of study hours</text>
+          ${bars}
+          <rect x="432" y="112" width="13" height="13" fill="url(#diag-hatch)" stroke="#cbd5e1"/>
+          <text x="452" y="123" font-size="12.5" fill="#334155">History</text>
+          <rect x="432" y="136" width="13" height="13" fill="#b0b5ba"/>
+          <text x="452" y="147" font-size="12.5" fill="#334155">Science</text>
+          <rect x="432" y="160" width="13" height="13" fill="#0f172a"/>
+          <text x="452" y="171" font-size="12.5" fill="#334155">Math</text>
+        </svg>
+      </div>`;
+    }
+
+    function buildLogicQ04Svg() {
+      const leftX = 58, rightX = 468, topY = 38, botY = 283;
+      const w = rightX - leftX;
+      const h = botY - topY;
+      const mapX = x => (leftX + x * w).toFixed(1);
+      const mapY = y => (botY - (y + 0.2) * (h / 1.4)).toFixed(1);
+
+      let grid = '';
+      for (let i = 0; i <= 10; i++) {
+        const xv = i / 10;
+        const lbl = i === 0 ? '0' : (i === 10 ? '1' : '0,' + i);
+        grid += `<line x1="${mapX(xv)}" y1="${topY}" x2="${mapX(xv)}" y2="${botY}" stroke="#e5e7eb" stroke-width="1"/>`;
+        grid += `<text x="${mapX(xv)}" y="${botY + 18}" text-anchor="middle" font-size="11" fill="#475569">${lbl}</text>`;
+      }
+      const yTicks = [-0.2, 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2];
+      yTicks.forEach(yv => {
+        const lbl = yv === 0 ? '0' : (yv === 1 ? '1' : String(yv).replace('.', ',').replace('-', '−'));
+        grid += `<line x1="${leftX}" y1="${mapY(yv)}" x2="${rightX}" y2="${mapY(yv)}" stroke="#e5e7eb" stroke-width="1"/>`;
+        grid += `<text x="${leftX - 8}" y="${Number(mapY(yv)) + 4}" text-anchor="end" font-size="11" fill="#475569">${lbl}</text>`;
+      });
+
+      const gData = [
+        [0.01,0.03],[0.02,-0.08],[0.04,-0.04],[0.07,0.04],[0.09,0.10],[0.10,0.05],[0.11,0.08],[0.13,0.16],[0.13,0.21],[0.14,0.04],
+        [0.17,0.18],[0.18,0.15],[0.24,0.15],[0.26,0.27],[0.28,0.19],[0.31,0.26],[0.31,0.31],[0.34,0.38],[0.37,0.47],[0.38,0.28],
+        [0.39,0.44],[0.41,0.45],[0.42,0.32],[0.43,0.39],[0.45,0.47],[0.48,0.57],[0.49,0.57],[0.51,0.48],[0.52,0.51],[0.54,0.51],
+        [0.60,0.55],[0.61,0.55],[0.62,0.62],[0.63,0.70],[0.65,0.64],[0.66,0.72],[0.68,0.58],[0.69,0.65],[0.70,0.72],[0.71,0.75],
+        [0.76,0.76],[0.77,0.80],[0.79,0.79],[0.81,0.71],[0.81,0.83],[0.82,0.88],[0.83,0.92],[0.87,0.96],[0.88,0.85],[0.89,0.90],
+        [0.92,0.89],[0.93,0.86],[0.96,0.96],[0.96,1.06],[0.99,0.96]
+      ];
+      const hData = [
+        [0.00,0.91],[0.02,0.94],[0.03,1.06],[0.07,0.85],[0.09,0.82],[0.10,0.95],[0.11,0.88],[0.13,0.91],[0.13,0.79],[0.14,0.86],
+        [0.17,0.92],[0.18,0.74],[0.23,0.67],[0.24,0.73],[0.26,0.83],[0.28,0.74],[0.31,0.70],[0.31,0.73],[0.34,0.72],[0.38,0.67],
+        [0.39,0.56],[0.41,0.67],[0.42,0.56],[0.44,0.63],[0.45,0.63],[0.47,0.55],[0.48,0.45],[0.52,0.41],[0.53,0.44],[0.54,0.55],
+        [0.56,0.50],[0.57,0.50],[0.60,0.33],[0.61,0.37],[0.62,0.28],[0.63,0.44],[0.64,0.35],[0.65,0.27],[0.67,0.24],[0.68,0.33],
+        [0.70,0.25],[0.71,0.31],[0.76,0.20],[0.77,0.12],[0.78,0.14],[0.79,0.20],[0.80,0.26],[0.81,0.10],[0.81,0.17],[0.83,0.21],
+        [0.87,0.12],[0.88,0.06],[0.89,0.21],[0.92,0.06],[0.93,0.12],[0.96,0.05],[0.99,-0.01]
+      ];
+
+      let markers = '';
+      gData.forEach(([x, y]) => {
+        const cx = Number(mapX(x)), cy = Number(mapY(y));
+        markers += `<path d="M${cx-4},${cy} L${cx+4},${cy} M${cx},${cy-4} L${cx},${cy+4}" stroke="#e06324" stroke-width="1.6"/>`;
+      });
+      hData.forEach(([x, y]) => {
+        const cx = Number(mapX(x)), cy = Number(mapY(y));
+        markers += `<polygon points="${cx},${cy-4.5} ${cx+4.5},${cy} ${cx},${cy+4.5} ${cx-4.5},${cy}" fill="none" stroke="#1e6b38" stroke-width="1.5"/>`;
+      });
+
+      return `
+      <div class="my-4 flex justify-center">
+        <svg viewBox="0 0 490 328" class="w-full max-w-[530px] h-auto bg-white rounded">
+          <path d="M226,16 L234,16 M230,12 L230,20" stroke="#e06324" stroke-width="1.8"/>
+          <text x="242" y="20" font-size="13" fill="#334155">G</text>
+          <polygon points="278,11.5 282.5,16 278,20.5 273.5,16" fill="none" stroke="#1e6b38" stroke-width="1.6"/>
+          <text x="290" y="20" font-size="13" fill="#334155">H</text>
+          ${grid}
+          <rect x="${leftX}" y="${topY}" width="${w}" height="${h}" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>
+          ${markers}
+          <text x="${leftX + w / 2}" y="318" text-anchor="middle" font-size="12.5" fill="#475569">Parameter X value</text>
+          <text transform="translate(16, ${topY + h / 2}) rotate(-90)" text-anchor="middle" font-size="12.5" fill="#475569">Measurement results</text>
+        </svg>
+      </div>`;
+    }
+
+    function buildLogicQ09Svg() {
+      return `
+      <div class="my-4 flex justify-center">
+        <svg viewBox="0 0 420 265" class="w-full max-w-[400px] h-auto">
+          <defs>
+            <marker id="arrow-debt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#193242"/>
+            </marker>
+          </defs>
+          <circle cx="75" cy="55" r="32" fill="#ffffff" stroke="#193242" stroke-width="2.3"/>
+          <text x="75" y="63" text-anchor="middle" font-size="22" font-weight="500" fill="#111827">N</text>
+          <circle cx="345" cy="55" r="32" fill="#ffffff" stroke="#193242" stroke-width="2.3"/>
+          <text x="345" y="63" text-anchor="middle" font-size="22" font-weight="500" fill="#111827">O</text>
+          <circle cx="75" cy="210" r="32" fill="#ffffff" stroke="#193242" stroke-width="2.3"/>
+          <text x="75" y="218" text-anchor="middle" font-size="22" font-weight="500" fill="#111827">T</text>
+          <circle cx="345" cy="210" r="32" fill="#ffffff" stroke="#193242" stroke-width="2.3"/>
+          <text x="345" y="218" text-anchor="middle" font-size="22" font-weight="500" fill="#111827">R</text>
+          <line x1="108" y1="55" x2="306" y2="55" stroke="#193242" stroke-width="2.2" marker-end="url(#arrow-debt)"/>
+          <text x="210" y="42" text-anchor="middle" font-size="17" fill="#111827">40</text>
+          <line x1="75" y1="177" x2="75" y2="94" stroke="#193242" stroke-width="2.2" marker-end="url(#arrow-debt)"/>
+          <text x="46" y="140" text-anchor="middle" font-size="17" fill="#111827">25</text>
+          <line x1="316" y1="72" x2="108" y2="191" stroke="#193242" stroke-width="2.2" marker-end="url(#arrow-debt)"/>
+          <text x="196" y="122" text-anchor="middle" font-size="17" fill="#111827">75</text>
+          <line x1="345" y1="88" x2="345" y2="171" stroke="#193242" stroke-width="2.2" marker-end="url(#arrow-debt)"/>
+          <text x="374" y="140" text-anchor="middle" font-size="17" fill="#111827">55</text>
+          <line x1="108" y1="210" x2="306" y2="210" stroke="#193242" stroke-width="2.2" marker-end="url(#arrow-debt)"/>
+          <text x="210" y="234" text-anchor="middle" font-size="17" fill="#111827">30</text>
+        </svg>
+      </div>`;
+    }
+
+    function buildChemQ07Svg() {
+      return `
+      <div class="my-4 flex justify-center">
+        <svg viewBox="0 0 540 250" class="w-full max-w-[520px] h-auto">
+          <text x="15" y="92" font-size="15" fill="#111827">(1)</text>
+          <rect x="42" y="82" width="46" height="46" fill="none" stroke="#111827" stroke-width="2.2"/>
+          <line x1="88" y1="82" x2="112" y2="58" stroke="#111827" stroke-width="2.2"/>
+          <text x="115" y="57" font-size="16" fill="#111827">O</text>
+          <line x1="130" y1="53" x2="144" y2="57" stroke="#111827" stroke-width="2.2"/>
+          <text x="147" y="63" font-size="16" fill="#111827">H</text>
+
+          <text x="186" y="92" font-size="15" fill="#111827">(2)</text>
+          <rect x="214" y="82" width="46" height="46" fill="none" stroke="#111827" stroke-width="2.2"/>
+          <line x1="260" y1="82" x2="288" y2="56" stroke="#111827" stroke-width="2.2"/>
+          <line x1="288" y1="54" x2="320" y2="63" stroke="#111827" stroke-width="2.1"/>
+          <line x1="286" y1="60" x2="318" y2="69" stroke="#111827" stroke-width="2.1"/>
+          <text x="324" y="73" font-size="16" fill="#111827">O</text>
+
+          <text x="364" y="92" font-size="15" fill="#111827">(3)</text>
+          <rect x="392" y="82" width="46" height="46" fill="none" stroke="#111827" stroke-width="2.2"/>
+          <line x1="438" y1="82" x2="466" y2="56" stroke="#111827" stroke-width="2.2"/>
+          <line x1="463" y1="57" x2="455" y2="26" stroke="#111827" stroke-width="2.1"/>
+          <line x1="469" y1="55" x2="461" y2="24" stroke="#111827" stroke-width="2.1"/>
+          <text x="449" y="21" font-size="16" fill="#111827">O</text>
+          <line x1="466" y1="56" x2="496" y2="65" stroke="#111827" stroke-width="2.2"/>
+          <text x="500" y="72" font-size="16" fill="#111827">O</text>
+          <line x1="514" y1="58" x2="522" y2="50" stroke="#111827" stroke-width="2.1"/>
+          <text x="523" y="48" font-size="15" fill="#111827">H</text>
+
+          <text x="88" y="192" font-size="15" fill="#111827">(4)</text>
+          <rect x="116" y="182" width="46" height="46" fill="none" stroke="#111827" stroke-width="2.2"/>
+          <line x1="159" y1="180" x2="185" y2="154" stroke="#111827" stroke-width="2.2"/>
+          <line x1="164" y1="185" x2="190" y2="159" stroke="#111827" stroke-width="2.2"/>
+          <text x="191" y="154" font-size="16" fill="#111827">O</text>
+
+          <text x="260" y="192" font-size="15" fill="#111827">(5)</text>
+          <rect x="288" y="182" width="46" height="46" fill="none" stroke="#111827" stroke-width="2.2"/>
+          <line x1="334" y1="182" x2="358" y2="158" stroke="#111827" stroke-width="2.2"/>
+          <text x="361" y="156" font-size="16" fill="#111827">O</text>
+          <line x1="377" y1="153" x2="408" y2="162" stroke="#111827" stroke-width="2.2"/>
+        </svg>
+      </div>`;
+    }
+
+    function buildPhysicsQ01Svg() {
+      return `
+      <div class="my-4 flex justify-center">
+        <svg viewBox="0 0 420 320" class="w-full max-w-[400px] h-auto">
+          <line x1="35" y1="305" x2="35" y2="14" stroke="#1f2937" stroke-width="2"/>
+          <polyline points="30,22 35,13 40,22" fill="none" stroke="#1f2937" stroke-width="2"/>
+          <text x="44" y="27" font-size="17" fill="#111827">position</text>
+          <line x1="18" y1="220" x2="404" y2="220" stroke="#1f2937" stroke-width="2"/>
+          <polyline points="396,215 405,220 396,225" fill="none" stroke="#1f2937" stroke-width="2"/>
+          <text x="368" y="211" font-size="17" fill="#111827">time</text>
+          <path d="M 76 300 Q 208 -95 340 300" fill="none" stroke="#111827" stroke-width="3.2"/>
+          <text x="107" y="238" font-size="16" fill="#111827">t</text>
+          <text x="316" y="238" font-size="16" fill="#111827">t+T</text>
+        </svg>
+      </div>`;
+    }
+
+    // ---------------------------------------------------------
+    // 2. COMPLETE 65-QUESTION BANK (CEnT-S NOV 26)
+    // ---------------------------------------------------------
+    function getDefaultExamData() {
+      return [
+        {
+          id: 'reading',
+          title: 'READING COMPREHENSION',
+          badgeColor: '#7ec4cf',
+          durationMinutes: 30,
+          questions: [
+            {
+              id: 'R01',
+              stem: `<p><strong>Section 1 – Shared cultural heritage across humankind.</strong> Human culture manifests in varied ways across eras and regions, reflected in the distinct and plural identities of communities around the world. Serving as a catalyst for dialogue, inventiveness, and creative expression, cultural diversity is just as vital to human societies as biological diversity is to the natural world. Viewed in this light, it represents a collective human legacy that ought to be respected and upheld for both living and future generations. <em>(Paraphrased from UNESCO policy documentation on cultural diversity)</em></p><p class="mt-3 font-medium">Based on the passage, in what way is cultural diversity likened to biological diversity?</p>`,
+              options: {
+                A: `both directly drive the expansion of natural ecosystems around the globe`,
+                B: `safeguarding both is presented as the single highest-priority diplomatic issue`,
+                C: `each holds value solely within restricted cultural spheres and local habitats`,
+                D: `both are indispensable to the flourishing and vitality of humanity and nature, respectively`,
+                E: `both center primarily on preserving traditional customs and material artifacts`
+              },
+              correct: 'D'
+            },
+            {
+              id: 'R02',
+              stem: `<p>The caterpillar of the large blue butterfly begins its development on blossoms of wild oregano or thyme. Roughly 3 weeks later, it falls to the soil and waits to encounter <em>Myrmica sabuleti</em> worker ants; any other <em>Myrmica</em> species would treat the caterpillar as prey and consume it. Once the appropriate ants arrive, the larva mimics the chemical cues and acoustic signals of <em>Myrmica sabuleti</em> brood, tricking the workers into transporting it underground and tending it like their own offspring. Remaining unexposed, the caterpillar preys on ant grubs for roughly 10 months before pupating into an adult butterfly and slipping out of the colony prior to detection. Related large blue varieties depend on particular host flora and can deceive only corresponding <em>Myrmica</em> ant species. <em>(Paraphrased from a 2023 science feature on Alpine butterflies)</em></p><p class="mt-3 font-medium">According to the passage, why is the <em>Myrmica sabuleti</em> ant crucial to the large blue butterfly?</p>`,
+              options: {
+                A: `The ants mistake the butterfly caterpillars for their own brood and rear them inside the nest`,
+                B: `Adult large blue butterflies can enter and leave the ant colonies at will without risk`,
+                C: `Both species rely on a mutualistic partnership centered on wild thyme and oregano`,
+                D: `These particular ants actively guard the caterpillars against attacks by rival ant colonies`,
+                E: `The worker ants gather and supply the specific host plants required by the caterpillars`
+              },
+              correct: 'A'
+            },
+            {
+              id: 'R03',
+              stem: `<p>As the Renaissance printmaker Dürer observed, a skilled artist must first command the observable shapes of nature—such as animal coats, vegetation, and bird wings—in order to power the more imaginative dimensions of artistic invention. Mastering realistic anatomical details earns the artist the freedom to conjure up a convincing mythical beast, and studying the exact proportions of humans, reptiles, and mammals makes it possible to compose dramatic visionary scenes. <em>(Paraphrased from a 2017 essay collection on animals in art)</em></p><p class="mt-3 font-medium">In the context of the passage, what does the figurative verb «to power» («to fuel») convey about how mastering natural forms shapes artistic creativity?</p>`,
+              options: {
+                A: `To provoke and speed up`,
+                B: `To inspire and energize`,
+                C: `To critique and alter`,
+                D: `To copy and reproduce`,
+                E: `To restore and reinforce`
+              },
+              correct: 'B'
+            },
+            {
+              id: 'R04',
+              stem: `<p>Welsh actor Michael Sheen, aged 55, has delivered acclaimed performances across numerous films and television series, yet one of his most memorable recent broadcasts involved no scripted acting whatsoever. Appearing on an unscripted interview program alongside a group of young neurodivergent questioners, he had no advance knowledge of the prompts, and every topic was permitted. Responding with warmth, candor, and genuine encouragement to candid and unexpected inquiries, he came across as someone ideally suited to community outreach—a role he has increasingly embraced in recent years. <em>(Paraphrased from a 2024 profile article)</em></p><p class="mt-3 font-medium">What is the central subject addressed by the passage?</p>`,
+              options: {
+                A: `Sheen's reserved demeanor when fielding intrusive questions from journalists`,
+                B: `The acclaimed late-stage acting career of Michael Sheen in television drama`,
+                C: `Sheen's natural warmth and gift for communicating with neurodivergent people`,
+                D: `Michael Sheen's versatility in portraying varied characters across entertainment`,
+                E: `Noticeable shifts in Michael Sheen's behavior while performing in character`
+              },
+              correct: 'C'
+            },
+            {
+              id: 'R05',
+              stem: `<p>The narrator recalls never learning how to swim: harsh, shouted commands from instructors, dread of sinking to the pool tiles, and unpleasant debris in the water combined to produce intense anxiety. Rather than pleasure, swimming became mentally tied to authoritarian orders, medical wards, and compulsory service—situations involving coercion. During seaside outings throughout youth and adolescence, the narrator feigned minor illnesses while peers ran into the surf, eventually treating this inability almost paradoxically as a badge of pride. <em>(Paraphrased from a 2008 literary memoir)</em></p><p class="mt-3 font-medium">In the context of this passage, what does a word describing «barked» commands signify?</p>`,
+              options: {
+                A: `Repeated over and over again`,
+                B: `Delivered in a brusque, somewhat rude manner`,
+                C: `Spoken in an unfamiliar language`,
+                D: `Produced literally by a dog`,
+                E: `Murmured in a quiet tone of voice`
+              },
+              correct: 'B'
+            },
+            {
+              id: 'R06',
+              stem: `<p>Along the Peruvian shoreline near Huanchaco, curved-prow reed watercraft known in Spanish as <em>caballitos de totora</em> («little horses») and as <em>tup</em> in the extinct Indigenous Mochica tongue have carried local fishermen across ocean breakers for at least 3,500 years. Built from tightly bound bundles of freshwater reeds grown in coastal ponds, these craft complicate the widespread belief that wave-surfing originated in Hawaii—where wave-riding rock carvings date to roughly the 12th century CE—because Peruvian museum collections preserve ancient pottery depicting figures and deities riding reed vessels to surf, fish, and transport captives. <em>(Paraphrased from a 2024 travel and history report)</em></p><p class="mt-3 font-medium">Based on the passage, what is the primary reason that <em>caballitos</em> have drawn historical interest?</p>`,
+              options: {
+                A: `They have remained in continuous use for 3,500 years`,
+                B: `Their traditional name originates from an extinct Indigenous language`,
+                C: `Examples of them are preserved in Peruvian museum exhibitions`,
+                D: `They were historically used for wave-riding across Hawaii`,
+                E: `They represent the earliest known evidence of wave-surfing practice`
+              },
+              correct: 'E'
+            },
+            {
+              id: 'R07',
+              stem: `<p>Several of humankind's earliest shoreline communities met their demise as a consequence of prehistoric climate shifts. Drawing on geological, sediment, and fossil records from the ocean floor, researchers have determined that between 30,000 and 20,000 years ago, at the peak of the last ice age, global sea levels stood roughly 425 feet lower than today. When polar ice sheets melted rapidly at the close of that epoch, rising seas inundated numerous prehistoric coastal settlements and forced residents to abandon them. <em>(Paraphrased from a 2024 marine archaeology article)</em></p><p class="mt-3 font-medium">What does an idiom equivalent to «met their fate» («met their demise») signify in the passage?</p>`,
+              options: {
+                A: `Adjusted successfully to shifting environmental conditions`,
+                B: `Prevailed over severe ecological obstacles`,
+                C: `Attained lasting historical prominence`,
+                D: `Experienced an irreversible downfall`,
+                E: `Underwent an unprecedented societal transformation`
+              },
+              correct: 'D'
+            },
+            {
+              id: 'R08',
+              stem: `<p>Throughout recent summer months, extensive regions of the United States endured prolonged heat alerts lasting days or weeks, including a late-June heat dome affecting residents across 17 states. Beyond finding shade and drinking plenty of water, millions of households understandably depended heavily on indoor cooling units. Yet even though air conditioning serves as a vital safeguard during severe heat events, heavy seasonal reliance on it carries an environmental toll for the planet. <em>(Paraphrased from a 2024 environmental reporting piece)</em></p><p class="mt-3 font-medium">Which of the following options accurately restates a point made in the passage?</p>`,
+              options: {
+                A: `Air conditioning harms the environment even though it is indispensable during extreme heat`,
+                B: `Heat domes represent an entirely new meteorological phenomenon in the United States`,
+                C: `The United States is currently experiencing its hottest summer ever documented`,
+                D: `Novel cooling technologies are rapidly replacing conventional air conditioners`,
+                E: `Public officials urge residents to remain indoors throughout all summer heat waves`
+              },
+              correct: 'A'
+            },
+            {
+              id: 'R09',
+              stem: `<p>Roughly 10 years ago, climate researchers were confident that global warming worsened individual extreme episodes—such as a severe hurricane, heatwave, flood, drought, or wildfire—yet could seldom quantify its exact share of responsibility. Today, by combining scientific expertise, mathematical modeling, high-precision meteorological records, and supercomputing capacity, researchers can calculate distinct climate attribution signatures for many major weather episodes. <em>(Paraphrased from a 2024 climate science article)</em></p><p class="mt-3 font-medium">Which umbrella term encompasses «hurricane», «heatwave», «flood», «drought», and «wildfire» as referenced in the passage?</p>`,
+              options: {
+                A: `Environmental indicators`,
+                B: `Weather instruments`,
+                C: `Natural disasters`,
+                D: `Scientific phenomena`,
+                E: `Ecological studies`
+              },
+              correct: 'C'
+            },
+            {
+              id: 'R10',
+              stem: `<p>Extracting CO<sub>2</sub> directly from seawater—where dissolved concentrations are roughly 150 times greater than in ambient air, where the gas accounts for under 0.05% of total volume—is more efficient than capturing it from the atmosphere, notes an ocean-carbon executive whose firm operates a pilot vessel in Los Angeles. In addition to avoiding land use, marine carbon-removal units can be paired with desalination plants, wastewater facilities, and offshore wind power near subsea storage formations, while avoiding costly air-contact machinery and helping lower overall expenses. <em>(Paraphrased from a 2024 clean-technology report)</em></p><p class="mt-3 font-medium">Which of the following is cited in the passage as an advantage of extracting CO<sub>2</sub> from seawater?</p>`,
+              options: {
+                A: `It reduces dependence on existing water-treatment infrastructure`,
+                B: `It requires constructing new industrial plants and expands employment`,
+                C: `It increases global demand for coastal desalination facilities`,
+                D: `It consumes only minimal amounts of land and raw materials`,
+                E: `It achieves greater efficiency than capturing CO<sub>2</sub> from the atmosphere`
+              },
+              correct: 'E'
+            }
+          ]
+        },
+        {
+          id: 'mathematics',
+          title: 'MATHEMATICS',
+          badgeColor: '#1496a8',
+          durationMinutes: 30,
+          questions: [
+            {
+              id: 'M01',
+              stem: `<p>The set of solutions of one of the proposed inequalities is an interval. Which one?</p>`,
+              options: {
+                A: `<span class="math"><span class="frac"><span><var>x</var> &minus; 1</span><span><var>x</var> + 5</span></span> &gt; 0</span>`,
+                B: `<span class="math"><var>x</var><sup>2</sup> + 2 &lt; 0</span>`,
+                C: `<span class="math"><span class="frac"><span><var>x</var> + 3</span><span>&minus;<var>x</var> + 8</span></span> &gt; 0</span>`,
+                D: `<span class="math"><var>x</var><sup>2</sup> + <var>x</var> + 1 &lt; 0</span>`,
+                E: `<span class="math">&minus;<var>x</var><sup>2</sup> + 4<var>x</var> + 4 &lt; 0</span>`
+              },
+              correct: 'C'
+            },
+            {
+              id: 'M02',
+              stem: `<p>Let <span class="math"><var>f</var> : &#8477; &rarr; &#8477;</span> be the function defined as follows:</p><p class="my-3 text-center text-lg math"><var>f</var>(<var>x</var>) = 2<var>x</var> + 1 &emsp;&forall;<var>x</var> &isin; &#8477;</p><p>Then the function <var>f</var> is invertible. What is the expression of <span class="math"><var>f</var><sup>&minus;1</sup>(<var>x</var>)</span>?</p>`,
+              options: {
+                A: `<span class="math"><var>f</var><sup>&minus;1</sup>(<var>x</var>) = 2(<var>x</var> &minus; 1)</span>`,
+                B: `<span class="math"><var>f</var><sup>&minus;1</sup>(<var>x</var>) = <span class="frac"><span><var>x</var></span><span>2</span></span> + 1</span>`,
+                C: `<span class="math"><var>f</var><sup>&minus;1</sup>(<var>x</var>) = <span class="frac"><span><var>x</var></span><span>2</span></span> &minus; 1</span>`,
+                D: `<span class="math"><var>f</var><sup>&minus;1</sup>(<var>x</var>) = <span class="frac"><span><var>x</var> &minus; 1</span><span>2</span></span></span>`,
+                E: `<span class="math"><var>f</var><sup>&minus;1</sup>(<var>x</var>) = 2<var>x</var> &minus; 1</span>`
+              },
+              correct: 'D'
+            },
+            {
+              id: 'M03',
+              stem: `<p>The expression</p><p class="my-3 text-center text-lg math">3<sup>2</sup> + 3 + 3<sup>0</sup> + 3<sup>&minus;1</sup> + 3<sup>&minus;2</sup></p><p>is equal to:</p>`,
+              options: {
+                A: `<span class="math"><span class="frac"><span>121</span><span>9</span></span></span>`,
+                B: `<span class="math"><span class="frac"><span>17</span><span>9</span></span></span>`,
+                C: `<span class="math">3</span>`,
+                D: `<span class="math"><span class="frac"><span>115</span><span>9</span></span></span>`,
+                E: `<span class="math">1</span>`
+              },
+              correct: 'A'
+            },
+            {
+              id: 'M04',
+              stem: `<p>Consider the polynomial <var>P</var> in the real variable <var>x</var></p><p class="my-3 text-center text-lg math"><var>P</var>(<var>x</var>) = <var>x</var><sup>3</sup> + <var>k</var><var>x</var></p><p>where <var>k</var> is a real parameter. Then <var>P</var> has three distinct real roots:</p>`,
+              options: {
+                A: `if <span class="math"><var>k</var> &gt; 0</span>`,
+                B: `if <span class="math"><var>k</var> &ne; 0</span>`,
+                C: `if <span class="math"><var>k</var> &le; 0</span>`,
+                D: `for no value of <var>k</var>`,
+                E: `if <span class="math"><var>k</var> &lt; 0</span>`
+              },
+              correct: 'E'
+            },
+            {
+              id: 'M05',
+              stem: `<p>In the Cartesian plane, consider the circumference of equation:</p><p class="my-3 text-center text-lg math">(<var>x</var> + 2)<sup>2</sup> + (<var>y</var> + 3)<sup>2</sup> = 25</p><p>Let <var>P</var> be the point of the circumference with the maximum distance from the <var>y</var>-axis. How much is this distance?</p>`,
+              options: {
+                A: `<span class="math">&minus;8</span>`,
+                B: `<span class="math">7</span>`,
+                C: `<span class="math">5</span>`,
+                D: `<span class="math">8</span>`,
+                E: `<span class="math">3</span>`
+              },
+              correct: 'B'
+            },
+            {
+              id: 'M06',
+              stem: `<p>A journalist of a music magazine writes an article about a new album and assigns a score from 1 to 5 to each of the 9 songs on the album. The table shows the scores assigned to the songs, which are numbered from the first to the ninth.</p>
+              <table class="exam-table mx-auto">
+                <thead><tr><th>Song</th><th>Score</th></tr></thead>
+                <tbody>
+                  <tr><td>1st</td><td>5</td></tr>
+                  <tr><td>2nd</td><td>4</td></tr>
+                  <tr><td>3rd</td><td>1</td></tr>
+                  <tr><td>4th</td><td>5</td></tr>
+                  <tr><td>5th</td><td>2</td></tr>
+                  <tr><td>6th</td><td>4</td></tr>
+                  <tr><td>7th</td><td>2</td></tr>
+                  <tr><td>8th</td><td>4</td></tr>
+                  <tr><td>9th</td><td>1</td></tr>
+                </tbody>
+              </table>
+              <p>Which of the proposed equalities and inequalities correctly expresses the relationships between the mean, mode, and median of the scores assigned by the journalist to the songs on the album?</p>`,
+              options: {
+                A: `Mean &lt; Median &lt; Mode`,
+                B: `Mean &lt; Mode = Median`,
+                C: `Median &lt; Mean &lt; Mode`,
+                D: `Mode = Median &lt; Mean`,
+                E: `Mean = Mode = Median`
+              },
+              correct: 'B'
+            },
+            {
+              id: 'M07',
+              stem: `<p>There are 10 small disks on a table, 5 of which are painted red and the rest blue. Without looking, you separate the disks into 2 groups of 5 each.</p><p class="mt-2">What is the probability that all red disks end up in the same group?</p>`,
+              options: {
+                A: `Around 0,1%`,
+                B: `Around 8%`,
+                C: `Around 2,5%`,
+                D: `Around 0,8%`,
+                E: `Around 5%`
+              },
+              correct: 'D'
+            },
+            {
+              id: 'M08',
+              stem: `<p>Consider two similar rectangles <span class="math"><var>R</var><sub>1</sub></span> and <span class="math"><var>R</var><sub>2</sub></span>, such that the longer side of <span class="math"><var>R</var><sub>1</sub></span> is equal to the shorter side of <span class="math"><var>R</var><sub>2</sub></span>. The ratio between the longer side of <span class="math"><var>R</var><sub>2</sub></span> and the shorter side of <span class="math"><var>R</var><sub>1</sub></span> is 4.</p><p class="mt-2">Then, the ratio between the perimeters of <span class="math"><var>R</var><sub>2</sub></span> and <span class="math"><var>R</var><sub>1</sub></span> is:</p>`,
+              options: {
+                A: `8`,
+                B: `impossible to determine with the information given`,
+                C: `2`,
+                D: `16`,
+                E: `4`
+              },
+              correct: 'C'
+            },
+            {
+              id: 'M09',
+              stem: `<p>Consider the number</p><p class="my-3 text-center text-lg math"><var>a</var> = 21 &middot; 28</p><p>Which is the greatest odd divisor of <var>a</var>?</p>`,
+              options: {
+                A: `<span class="math">2 &middot; 3 &middot; 7</span>`,
+                B: `<span class="math">3 &middot; 7</span>`,
+                C: `<span class="math">2<sup>2</sup> &middot; 3 &middot; 7<sup>2</sup></span>`,
+                D: `<span class="math">7<sup>2</sup></span>`,
+                E: `<span class="math">3 &middot; 7<sup>2</sup></span>`
+              },
+              correct: 'E'
+            },
+            {
+              id: 'M10',
+              stem: `<p>The quadrilateral in the figure is the union of two different figures: a square with area 4 and a rectangle with area <var>x</var>.</p>${buildMathQ10Svg()}<p>What is the perimeter of the quadrilateral?</p>`,
+              options: {
+                A: `<span class="math"><var>x</var> + 8</span>`,
+                B: `<span class="math">2<var>x</var> + 4</span>`,
+                C: `<span class="math"><span class="frac"><span><var>x</var></span><span>2</span></span> + 4</span>`,
+                D: `<span class="math"><var>x</var> + 4</span>`,
+                E: `<span class="math">2<var>x</var> + 8</span>`
+              },
+              correct: 'A'
+            },
+            {
+              id: 'M11',
+              stem: `<p>Which are the solutions of the equation proposed?</p><p class="my-3 text-center text-lg math"><var>e</var><sup><var>x</var></sup> + 5<var>e</var><sup>&minus;<var>x</var></sup> = 6</p>`,
+              options: {
+                A: `<span class="math"><var>x</var> = 1</span> and <span class="math"><var>x</var> = 5</span>`,
+                B: `<span class="math"><var>x</var> = 0</span> and <span class="math"><var>x</var> = 5</span>`,
+                C: `<span class="math"><var>x</var> = 0</span> and <span class="math"><var>x</var> = ln(5)</span>`,
+                D: `<span class="math"><var>x</var> = ln(5)</span> and <span class="math"><var>x</var> = ln(6)</span>`,
+                E: `Only <span class="math"><var>x</var> = 0</span>`
+              },
+              correct: 'C'
+            },
+            {
+              id: 'M12',
+              stem: `<p>Consider the following statements about two polynomials with real coefficients <span class="math"><var>p</var>(<var>x</var>)</span> and <span class="math"><var>q</var>(<var>x</var>)</span>.</p>
+              <ol class="list-decimal list-inside space-y-1 my-2 pl-2">
+                <li><span class="math"><var>p</var>(<var>x</var>)</span> and <span class="math"><var>q</var>(<var>x</var>)</span> have one root in common.</li>
+                <li><span class="math"><var>p</var>(<var>x</var>)</span> and <span class="math"><var>q</var>(<var>x</var>)</span> both have at least one root.</li>
+                <li><span class="math"><var>p</var>(<var>x</var>)</span> is divisible by <span class="math"><var>q</var>(<var>x</var>)</span>.</li>
+              </ol>
+              <p>Only one of the listed implications about the previous statements is correct. Which one?</p>`,
+              options: {
+                A: `If statement 1 is true, then statement 2 is true`,
+                B: `If statement 3 is true, then statement 2 is true`,
+                C: `If statement 3 is true, then statement 1 is true`,
+                D: `If statement 1 is true, then statement 3 is true`,
+                E: `If statement 2 is true, then statement 1 is true`
+              },
+              correct: 'A'
+            },
+            {
+              id: 'M13',
+              stem: `<p>Let <var>x</var> and <var>y</var> be positive real numbers such that:</p><p class="my-3 text-center text-lg math"><span class="frac"><span>3</span><span>4</span></span><var>x</var> = <span class="frac"><span>15</span><span>8</span></span><var>y</var></p><p>Which percentage of the number <var>x</var> does the number <var>y</var> represent?</p>`,
+              options: {
+                A: `250%`,
+                B: `187,5%`,
+                C: `75%`,
+                D: `40%`,
+                E: `112,5%`
+              },
+              correct: 'D'
+            },
+            {
+              id: 'M14',
+              stem: `<p>Let <span class="math"><var>f</var> : <var>A</var> &rarr; &#8477;</span> be a function with domain <span class="math"><var>A</var> &sub; &#8477;</span> and defined as follows:</p><p class="my-3 text-center text-lg math"><var>f</var>(<var>x</var>) = &radic;<span class="radicand"><var>x</var></span> &minus; <var>x</var><sup>2</sup> &emsp;&forall;<var>x</var> &isin; <var>A</var></p><p>Then <var>f</var> is positive if and only if:</p>`,
+              options: {
+                A: `<span class="math"><var>x</var> &gt; 1</span>`,
+                B: `<span class="math"><var>x</var> &lt; 0</span> or <span class="math"><var>x</var> &gt; 1</span>`,
+                C: `<span class="math"><var>x</var> &gt; 0</span>`,
+                D: `<span class="math"><var>x</var> &lt; 0</span>`,
+                E: `<span class="math">0 &lt; <var>x</var> &lt; 1</span>`
+              },
+              correct: 'E'
+            },
+            {
+              id: 'M15',
+              stem: `<p>The figure shows a portion of the graph of two functions, <var>f</var> (dashed black curve) and <var>g</var> (solid red curve), in the interval <span class="math">&minus;3 &lt; <var>x</var> &lt; 4</span>.</p>${buildMathQ15Svg()}<p>In which of the intervals proposed <span class="math"><var>f</var>(<var>x</var>) + <var>g</var>(<var>x</var>) &lt; &minus;6</span> for each value of <var>x</var>?</p>`,
+              options: {
+                A: `<span class="math">&minus;2 &lt; <var>x</var> &lt; &minus;1</span>`,
+                B: `<span class="math">1 &lt; <var>x</var> &lt; 2</span>`,
+                C: `<span class="math">0 &lt; <var>x</var> &lt; 1</span>`,
+                D: `<span class="math"><span class="frac"><span>5</span><span>2</span></span> &lt; <var>x</var> &lt; 4</span>`,
+                E: `<span class="math">&minus;2 &lt; <var>x</var> &lt; 0</span>`
+              },
+              correct: 'B'
+            }
+          ]
+        },
+        {
+          id: 'reasoning',
+          title: 'REASONING ON TEXT AND DATA',
+          badgeColor: '#8ea8ba',
+          durationMinutes: 30,
+          questions: [
+            {
+              id: 'L01',
+              stem: `<p>Consider the following proposition:</p><p class="my-2 italic font-medium text-slate-800">“When he goes out to work and there is no one else at home, Dario closes all the windows”</p><p>If this proposition is true, which of the proposed situations can NOT occur?</p>`,
+              options: {
+                A: `Dario has gone to work and some windows of his home are open`,
+                B: `Dario goes out to work leaving a window open, and there is no one at his home`,
+                C: `Dario goes out to do shopping, closing all the windows, and his daughter is at home`,
+                D: `There is no one at Dario’s home and some windows are open`,
+                E: `Dario is at home and all the windows of his home are closed`
+              },
+              correct: 'B'
+            },
+            {
+              id: 'L02',
+              stem: `<p>Clara buys outbound and return flights for a holiday. She can spend no more than 900 dollars in total. The return ticket costs 60 dollars more than three times the price of the outbound ticket.</p><p class="mt-2">Which pair of ticket prices could she have paid?</p>`,
+              options: {
+                A: `Outbound: 300 dollars; return: 360 dollars`,
+                B: `Outbound: 160 dollars; return: 480 dollars`,
+                C: `Outbound: 660 dollars; return: 200 dollars`,
+                D: `Outbound: 200 dollars; return: 660 dollars`,
+                E: `Outbound: 220 dollars; return: 720 dollars`
+              },
+              correct: 'D'
+            },
+            {
+              id: 'L03',
+              stem: `<p>Sarah has three weeks to prepare for three tests: history, science and math. The chart below shows, for each week, the number of hours Sarah dedicates to each subject.</p>${buildLogicQ03Svg()}<p>Consider the following statements:</p>
+              <ol class="list-decimal list-inside space-y-1 my-2 pl-2">
+                <li>On week 1, Sarah spends more than two-thirds of her study time on STEM subjects (math and science)</li>
+                <li>Sarah spends the same number of hours studying science every week</li>
+                <li>Over the three weeks, Sarah spends in total the same number of hours on math and history</li>
+              </ol>
+              <p>Based on the information shown in the graph, which of these statements are true?</p>`,
+              options: {
+                A: `Only 1 and 2`,
+                B: `Only 1 and 3`,
+                C: `Only 2 and 3`,
+                D: `None of them`,
+                E: `All of them`
+              },
+              correct: 'E'
+            },
+            {
+              id: 'L04',
+              stem: `<p>In a research laboratory, measurements of two variables, G and H, are collected as a function of the value of a parameter X. The graph shows the results of these measurements.</p>${buildLogicQ04Svg()}<p>Consider the following statements:</p>
+              <ol class="list-decimal list-inside space-y-1 my-2 pl-2">
+                <li>It is reasonable to expect measurement results for variable G to be around 0 when parameter X is 0</li>
+                <li>It is reasonable to expect measurement results for variable G to be around 1 when parameter X is 1</li>
+                <li>It is reasonable to expect measurement results for variable H to be around &minus;1 when parameter X is 1</li>
+              </ol>
+              <p>Which of these statements are NOT supported by the data shown in the graph?</p>`,
+              options: {
+                A: `Only statement 1`,
+                B: `Only statements 1 and 3`,
+                C: `Only statement 3`,
+                D: `All of them`,
+                E: `Only statements 2 and 3`
+              },
+              correct: 'C'
+            },
+            {
+              id: 'L05',
+              stem: `<p>Julian buys a 40-biscuit packet and plans to eat them in a very specific way: one biscuit the first day, two biscuits the second day, 4 biscuits the third day, and so on, doubling each day the number of biscuits he eats. When there aren’t enough biscuits left to keep following this pattern, he stops and doesn’t eat the ones left (nor does he buy another packet).</p><p class="mt-2">How many biscuits does he eat on the last day he can follow the pattern?</p>`,
+              options: {
+                A: `5`,
+                B: `31`,
+                C: `9`,
+                D: `16`,
+                E: `32`
+              },
+              correct: 'D'
+            },
+            {
+              id: 'L06',
+              stem: `<p>A character in a video game has three abilities, Q, W and E. Upgrading an ability from level 1 to level 2 changes the damage it deals as shown in the table.</p>
+              <table class="exam-table mx-auto">
+                <thead><tr><th>Ability</th><th>Damage at level 1</th><th>Damage at level 2</th></tr></thead>
+                <tbody>
+                  <tr><td>Q</td><td>600</td><td>660</td></tr>
+                  <tr><td>W</td><td>240</td><td>300</td></tr>
+                  <tr><td>E</td><td>900</td><td>990</td></tr>
+                </tbody>
+              </table>
+              <p>Which abilities have the greatest percentage increase in damage from level 1 to level 2?</p>`,
+              options: {
+                A: `Only W`,
+                B: `Only Q`,
+                C: `Only Q and E`,
+                D: `Only W and E`,
+                E: `Only E`
+              },
+              correct: 'A'
+            },
+            {
+              id: 'L07',
+              stem: `<p>Sally is at the post office. There are six people in front of her: three want to send a parcel, one wants to collect a letter, and two want to sell their stamp collection. A sign reads: “Please note: it takes 10 to 15 minutes to send or collect a parcel, less than 5 minutes to send or collect letters and postcards, and 20 to 30 minutes for other services”.</p><p class="mt-2">How long must Sally wait before it is her turn?</p>`,
+              options: {
+                A: `More than 75 and less than 100 minutes`,
+                B: `More than 70 and less than 110 minutes`,
+                C: `More than 75 and less than 90 minutes`,
+                D: `More than 70 and less than 90 minutes`,
+                E: `More than 70 and less than 100 minutes`
+              },
+              correct: 'B'
+            },
+            {
+              id: 'L08',
+              stem: `<p>A bookshop displays five books in the initial order shown in the table.</p>
+              <table class="exam-table mx-auto">
+                <thead><tr><th>Initial position</th><th>Book</th><th>Category</th><th>Price (€)</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>K</td><td>Fiction</td><td>12</td></tr>
+                  <tr><td>2</td><td>L</td><td>History</td><td>8</td></tr>
+                  <tr><td>3</td><td>M</td><td>Fiction</td><td>8</td></tr>
+                  <tr><td>4</td><td>N</td><td>History</td><td>12</td></tr>
+                  <tr><td>5</td><td>P</td><td>Fiction</td><td>8</td></tr>
+                </tbody>
+              </table>
+              <p>The list is sorted twice: first by price, from lowest to highest; then by category, with Fiction before History. In each sort, books tied on that sort’s criterion keep the relative order they had immediately before that sort.</p><p class="mt-2">What is the final order of the books, from first to last?</p>`,
+              options: {
+                A: `L, M, P, K, N`,
+                B: `M, P, L, K, N`,
+                C: `K, M, P, L, N`,
+                D: `M, P, K, L, N`,
+                E: `P, M, K, L, N`
+              },
+              correct: 'D'
+            },
+            {
+              id: 'L09',
+              stem: `<p>Four friends, Nina (N), Owen (O), Ravi (R) and Tess (T), share the costs of a camping trip. The diagram shows the debts between them: each arrow points from the person who owes money to the person who should receive it, and each amount is in euros. Debts may be offset: a repayment plan settles all debts if each person’s net payment or receipt matches the diagram.</p>${buildLogicQ09Svg()}<p>Consider these three repayment plans:</p>
+              <ol class="list-decimal list-inside space-y-1 my-2 pl-2">
+                <li>Nina gives 20 € to Ravi; Owen gives 20 € to Tess and 70 € to Ravi</li>
+                <li>Nina gives 15 € to Tess; Owen gives 5 € to Tess and 85 € to Ravi</li>
+                <li>Tess gives 25 € to Nina; Nina gives 40 € to Owen; Owen gives 85 € to Ravi</li>
+              </ol>
+              <p>In which plans are all debts fully settled?</p>`,
+              options: {
+                A: `Only 1 and 2`,
+                B: `All three`,
+                C: `None of them`,
+                D: `Only 3`,
+                E: `Only 2`
+              },
+              correct: 'E'
+            },
+            {
+              id: 'L10',
+              stem: `<p>At an animal shelter, the ratio of dogs to cats is 3:5. Twelve cats are adopted, and no other animals arrive or leave. There are then equal numbers of dogs and cats.</p><p class="mt-2">How many cats were at the shelter before the adoptions?</p>`,
+              options: {
+                A: `20`,
+                B: `48`,
+                C: `30`,
+                D: `18`,
+                E: `12`
+              },
+              correct: 'C'
+            },
+            {
+              id: 'L11',
+              stem: `<p>The statement</p><p class="my-2 italic font-medium text-slate-800">“There is at least one degree course in the natural sciences department for which attendance at lectures is compulsory”</p><p>is false. We can deduce that:</p>`,
+              options: {
+                A: `lecture attendance is NOT compulsory for any course in the natural sciences department`,
+                B: `lecture attendance is compulsory for only one course in the natural sciences department`,
+                C: `lecture attendance is compulsory for all courses of natural sciences department`,
+                D: `lecture attendance is compulsory for two or more courses of natural sciences department, but not for all`,
+                E: `if a degree course is NOT part of the natural sciences department, then lecture attendance is compulsory`
+              },
+              correct: 'A'
+            },
+            {
+              id: 'L12',
+              stem: `<p>The manager of a community center makes these statements about its meeting rooms:</p>
+              <ol class="list-decimal list-inside space-y-1 my-2 pl-2">
+                <li>At least one room has both a projector and a screen</li>
+                <li>Not every room has a projector</li>
+                <li>Every room without a projector has a screen</li>
+                <li>At least one room has no screen</li>
+              </ol>
+              <p>What is the smallest number of meeting rooms the center could have if all four statements are true?</p>`,
+              options: {
+                A: `2`,
+                B: `3`,
+                C: `1`,
+                D: `4`,
+                E: `No center can satisfy all four statements`
+              },
+              correct: 'B'
+            },
+            {
+              id: 'L13',
+              stem: `<p>In a box, there are 10 balls of different colours. You want to know whether the statement</p><p class="my-2 italic font-medium text-slate-800">“In the box, there are at least 6 red balls”</p><p>is true or false, so you extract some balls from the box and observe their colours. In which of the listed cases is your extraction sufficient to obtain the information you want?</p>`,
+              options: {
+                A: `You extract 5 red balls and 4 blue balls`,
+                B: `You extract 2 blue balls and 2 yellow balls`,
+                C: `You extract 4 red balls, 3 blue balls and 2 yellow balls`,
+                D: `You extract 3 blue balls`,
+                E: `You extract 5 red balls, 1 blue ball and 1 yellow ball`
+              },
+              correct: 'C'
+            },
+            {
+              id: 'L14',
+              stem: `<p>The same 40 participants take a practical test before and after a training course. Every participant takes both tests and either passes or fails each one. The table gives the totals, but does not identify individual participants.</p>
+              <table class="exam-table mx-auto">
+                <thead><tr><th>Test</th><th>Passed</th><th>Failed</th></tr></thead>
+                <tbody>
+                  <tr><td>Before the course</td><td>24</td><td>16</td></tr>
+                  <tr><td>After the course</td><td>30</td><td>10</td></tr>
+                </tbody>
+              </table>
+              <p>Which statement must be true?</p>`,
+              options: {
+                A: `At least 6 participants changed from passing to failing`,
+                B: `No participant failed both tests`,
+                C: `Every participant who passed before the course also passed afterwards`,
+                D: `At least 14 participants passed both tests`,
+                E: `Exactly 6 participants changed from failing to passing`
+              },
+              correct: 'D'
+            },
+            {
+              id: 'L15',
+              stem: `<p>An exhibition has 120 objects, numbered consecutively from 1 to 120. One label is printed for each object, showing only its number. Numbers are written normally, with no leading zeros. Each printed digit uses one unit of ink, regardless of which digit it is.</p><p class="mt-2">Which of the proposed calculations gives the number of units of ink needed to print all 120 labels?</p>`,
+              options: {
+                A: `<span class="math">9 + 2 &middot; 90 + 3 &middot; 21</span>`,
+                B: `<span class="math">3 &middot; 120</span>`,
+                C: `<span class="math">10 + 2 &middot; 90 + 3 &middot; 20</span>`,
+                D: `<span class="math">2 &middot; 99 + 3 &middot; 21</span>`,
+                E: `<span class="math">2 &middot; 120</span>`
+              },
+              correct: 'A'
+            }
+          ]
+        },
+        {
+          id: 'biology',
+          title: 'BIOLOGY',
+          badgeColor: '#4ca638',
+          durationMinutes: 20,
+          questions: [
+            {
+              id: 'B01',
+              stem: `<p>Only one of the proposed statements about ecological pyramids is correct, which one?</p>`,
+              options: {
+                A: `Inverted pyramids of biomass do not exist in nature`,
+                B: `Inverted pyramids of energy do not exist in nature`,
+                C: `Pyramids of biomass are inverted in forest ecosystems`,
+                D: `Pyramids of energy are inverted in aquatic ecosystems`,
+                E: `Pyramids of numbers overestimate the importance of large-scale organisms`
+              },
+              correct: 'B'
+            },
+            {
+              id: 'B02',
+              stem: `<p>Only one of the statements about the heartbeat is NOT correct, which one?</p>`,
+              options: {
+                A: `It increases in frequency during exercise`,
+                B: `It can be altered due to valve stenosis`,
+                C: `It is paced by the sinoatrial node`,
+                D: `It is initiated by the atrioventricular node`,
+                E: `It increases in strength in case of vasoconstriction`
+              },
+              correct: 'D'
+            },
+            {
+              id: 'B03',
+              stem: `<p>Which human cells undergo crossing-over?</p>`,
+              options: {
+                A: `Neurons`,
+                B: `Lymphocyte B cells`,
+                C: `Germ cells`,
+                D: `Ependymal cells`,
+                E: `Muscular cells`
+              },
+              correct: 'C'
+            },
+            {
+              id: 'B04',
+              stem: `<p>Amylose, glycogen, cellulose, and chitin are the most common homopolysaccharides in nature, while peptidoglycan and hyaluronic acid are common examples of heteropolysaccharides. What is the fundamental difference between homo- and hetero-polysaccharides?</p>`,
+              options: {
+                A: `Heteropolysaccharides consist of two or more different types of monosaccharide units, whereas homopolysaccharides are composed of repeating units of a single monosaccharide`,
+                B: `Heteropolysaccharides are found in both prokaryotes and eukaryotes, whereas homopolysaccharides are only found in eukaryotes`,
+                C: `Heteropolysaccharides consist of two or more different types of biomolecules, such as monosaccharides and lipids, whereas homopolysaccharides are only composed of monosaccharides`,
+                D: `Heteropolysaccharides may perform a variety of biological functions, whereas homopolysaccharides have exclusively structural roles`,
+                E: `Heteropolysaccharides are active both inside the cell and in the extracellular environment, whereas homopolysaccharides exert their function exclusively within the cell`
+              },
+              correct: 'A'
+            },
+            {
+              id: 'B05',
+              stem: `<p>Consider the following functions in plants:</p>
+              <ol class="list-decimal list-inside space-y-1 my-2 pl-2">
+                <li>storage of nutrients</li>
+                <li>protection against predators</li>
+                <li>transpiration</li>
+              </ol>
+              <p>Which of these can be performed by the leave?</p>`,
+              options: {
+                A: `1 and 2 only`,
+                B: `1 only`,
+                C: `3 only`,
+                D: `1, 2 and 3`,
+                E: `1 and 3 only`
+              },
+              correct: 'D'
+            },
+            {
+              id: 'B06',
+              stem: `<p>Certain animal cells generate electrical signals to transmit information to other cells, tissues, and organs.</p><p class="mt-2">Consider the following tissues:</p>
+              <ol class="list-decimal list-inside space-y-1 my-2 pl-2">
+                <li>epithelial</li>
+                <li>connective</li>
+                <li>muscular</li>
+                <li>nervous</li>
+              </ol>
+              <p>Which of these tissues contain cells specialized in generating electrical signals?</p>`,
+              options: {
+                A: `4 only`,
+                B: `3 only`,
+                C: `1 and 4 only`,
+                D: `2 and 3 only`,
+                E: `3 and 4 only`
+              },
+              correct: 'E'
+            },
+            {
+              id: 'B07',
+              stem: `<p>Certain disulfide bonds can increase stability of some proteins, particularly secreted proteins. Which amino acids participate in disulfide bonds and how does the bond form?</p>`,
+              options: {
+                A: `Two cysteine residues, through the reduction of their thiol groups`,
+                B: `Two cysteine residues, through the oxidation of their thiol groups`,
+                C: `Two residues, cysteine and methionine, through the reduction of their thiol groups`,
+                D: `Two methionine residues, through the oxidation of their thiol groups`,
+                E: `Two residues, cysteine and methionine, through the oxidation of their thiol groups`
+              },
+              correct: 'B'
+            },
+            {
+              id: 'B08',
+              stem: `<p>Which organelle in cells is responsible for the chemical transformation of toxic substances, drugs and pesticides?</p>`,
+              options: {
+                A: `Golgi apparatus`,
+                B: `Peroxisome`,
+                C: `Smooth endoplasmic reticulum`,
+                D: `Rough endoplasmic reticulum`,
+                E: `Lysosomes`
+              },
+              correct: 'C'
+            },
+            {
+              id: 'B09',
+              stem: `<p>What is the main function of the plant cell wall?</p>`,
+              options: {
+                A: `Maintaining cell shape`,
+                B: `Storage of minerals`,
+                C: `Preventing oxidation pathways in the cell`,
+                D: `Capturing luminous energy for photosynthesis`,
+                E: `Protecting the cell from acidification`
+              },
+              correct: 'A'
+            },
+            {
+              id: 'B10',
+              stem: `<p>The MN blood group system is determined by a pair of codominant alleles, <span class="math"><var>L</var><sup>M</sup></span> and <span class="math"><var>L</var><sup>N</sup></span>. In a sample of 208 individuals, blood testing revealed the presence of 119 individuals of group M, 76 of group MN, and 13 of group N. How many <span class="math"><var>L</var><sup>N</sup></span> alleles are present in this sample?</p>`,
+              options: {
+                A: `208`,
+                B: `89`,
+                C: `26`,
+                D: `13`,
+                E: `102`
+              },
+              correct: 'E'
+            }
+          ]
+        },
+        {
+          id: 'chemistry',
+          title: 'CHEMISTRY',
+          badgeColor: '#d96b43',
+          durationMinutes: 20,
+          questions: [
+            {
+              id: 'C01',
+              stem: `<p>Avogadro’s hypothesis played a fundamental role in clarifying one aspect of Dalton’s theory. Which one?</p>`,
+              options: {
+                A: `The structure of the atomic nucleus`,
+                B: `Radioactivity`,
+                C: `The distinction between atoms and molecules in gaseous elements`,
+                D: `The existence of isotopes`,
+                E: `The existence of electrons`
+              },
+              correct: 'C'
+            },
+            {
+              id: 'C02',
+              stem: `<p>Which of the listed options representes a pure substance?</p>`,
+              options: {
+                A: `Salty water`,
+                B: `Aluminium`,
+                C: `Milk`,
+                D: `Blood`,
+                E: `Steel`
+              },
+              correct: 'B'
+            },
+            {
+              id: 'C03',
+              stem: `<p>Which measurement has the lowest percentage uncertainty?</p>`,
+              options: {
+                A: `<span class="math">10 &plusmn; 1 g</span>`,
+                B: `<span class="math">0,1 &plusmn; 0,01 g</span>`,
+                C: `<span class="math">1,0 &plusmn; 0,1 g</span>`,
+                D: `<span class="math">100 &plusmn; 10 g</span>`,
+                E: `<span class="math">10000 &plusmn; 100 g</span>`
+              },
+              correct: 'E'
+            },
+            {
+              id: 'C04',
+              stem: `<p>The type of chemical bonding in a compound affects its macroscopic properties. Which of the proposed statements is correct?</p>`,
+              options: {
+                A: `Ionic compounds conduct electricity when molten or, if soluble, when dissolved in water`,
+                B: `Ionic compounds always conduct electricity in the solid state`,
+                C: `Metals are poor conductors of heat and electricity`,
+                D: `Network covalent compounds are generally soluble in water`,
+                E: `Molecular covalent compounds generally have high melting points`
+              },
+              correct: 'A'
+            },
+            {
+              id: 'C05',
+              stem: `<p>For a certain reaction, we know that:</p><p class="my-3 text-center text-lg math">&Delta;<var>H</var> = +179 kJ/mol &nbsp;and&nbsp; &Delta;<var>S</var> = +0,1605 kJ/(mol&middot;K)</p><p>For which values of temperature <var>T</var> is the reaction certainly spontaneous?</p>`,
+              options: {
+                A: `Any value of the temperature`,
+                B: `<span class="math"><var>T</var> &lt; 896 K</span>`,
+                C: `<span class="math"><var>T</var> &gt; 896 K</span>`,
+                D: `<span class="math"><var>T</var> &gt; 1115 K</span>`,
+                E: `<span class="math"><var>T</var> &lt; 1115 K</span>`
+              },
+              correct: 'D'
+            },
+            {
+              id: 'C06',
+              stem: `<p>Considering the following reactions in aqueous solution:</p>
+              <ol class="list-decimal list-inside space-y-1.5 my-2 pl-2 math">
+                <li>Ca(OH)<sub>2</sub> + 2 HCl &rarr; CaCl<sub>2</sub> + 2 H<sub>2</sub>O</li>
+                <li>CaO + 2 HCl &rarr; CaCl<sub>2</sub> + H<sub>2</sub>O</li>
+                <li>Ca + 2 HCl &rarr; CaCl<sub>2</sub> + H<sub>2</sub></li>
+              </ol>
+              <p>Which of these correspond to neutralisation reactions?</p>`,
+              options: {
+                A: `1, 2 and 3`,
+                B: `Only 1`,
+                C: `Only 1 and 2`,
+                D: `Only 2 and 3`,
+                E: `Only 1 and 3`
+              },
+              correct: 'C'
+            },
+            {
+              id: 'C07',
+              stem: `<p>Which of the following structures (numbered from 1 to 5) corresponds to cyclobutanone?</p>${buildChemQ07Svg()}`,
+              options: {
+                A: `3`,
+                B: `4`,
+                C: `1`,
+                D: `5`,
+                E: `2`
+              },
+              correct: 'B'
+            },
+            {
+              id: 'C08',
+              stem: `<p>Which of the proposed equations correctly represents the reaction between CuO and NH<sub>3</sub>?</p>`,
+              options: {
+                A: `<span class="math">CuO + 2 NH<sub>3</sub> &rarr; Cu + NH<sub>2</sub>OH</span>`,
+                B: `<span class="math">2 CuO + NH<sub>3</sub> &rarr; 2 Cu + N<sub>2</sub> + 3 H<sub>2</sub>O</span>`,
+                C: `<span class="math">3 CuO + 2 NH<sub>3</sub> &rarr; 2 Cu + N<sub>2</sub> + 3 H<sub>2</sub>O</span>`,
+                D: `<span class="math">3 CuO + NH<sub>3</sub> &rarr; 3 Cu + N<sub>2</sub> + H<sub>2</sub>O</span>`,
+                E: `<span class="math">3 CuO + 2 NH<sub>3</sub> &rarr; 3 Cu + N<sub>2</sub> + 3 H<sub>2</sub>O</span>`
+              },
+              correct: 'E'
+            },
+            {
+              id: 'C09',
+              stem: `<p>Which of the proposed statements defines the limiting reactant in a chemical reaction?</p>`,
+              options: {
+                A: `It is the reactant present in excess and determines the maximum amount of product that can be formed in a reaction`,
+                B: `It is a substance that participates in the reaction but is not included in the mass balance`,
+                C: `It is always the reactant with the lowest molar mass and determines the maximum amount of product that can be formed in a reaction`,
+                D: `It is the reactant that is completely consumed and determines the maximum amount of product that can be formed in a reaction`,
+                E: `It is the substance that is formed in the greatest amount`
+              },
+              correct: 'D'
+            },
+            {
+              id: 'C10',
+              stem: `<p>Which of the listed electronic configurations of a neutral atom corresponds to an element in the same group as Silicon (group 14, IUPAC)?</p>`,
+              options: {
+                A: `<span class="math">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>2</sup></span>`,
+                B: `<span class="math">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>4</sup></span>`,
+                C: `<span class="math">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup></span>`,
+                D: `<span class="math">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup></span>`,
+                E: `<span class="math">1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup></span>`
+              },
+              correct: 'A'
+            }
+          ]
+        },
+        {
+          id: 'physics',
+          title: 'PHYSICS',
+          badgeColor: '#a89958',
+          durationMinutes: 10,
+          questions: [
+            {
+              id: 'P01',
+              stem: `<p>The graph describes the position of a body over time with respect to a fixed reference system.</p>${buildPhysicsQ01Svg()}<p>Which one of the listed situations is compatible with the graph?</p>`,
+              options: {
+                A: `A car moves on a circumference in uniformly accelerated circular motion, completing a full lap in a time <var>T</var>`,
+                B: `A marble goes up an inclined frictionless plane, gradually comes to a stop, then starts moving back downwards on the same plane`,
+                C: `A boy runs at a constant speed, reaches a certain point, turns 180 degrees, and resumes running, still at constant speed`,
+                D: `A rocket takes off from the Earth's surface and, upon reaching the vicinity of the Moon, gradually descends and lands on its surface`,
+                E: `An airplane takes off with increasing acceleration and then starts to dive in free fall`
+              },
+              correct: 'B'
+            },
+            {
+              id: 'P02',
+              stem: `<p>The lamp of a lighthouse emits two identical horizontal beams in opposite directions, so that the light forms a single straight line through the lighthouse, and it rotates uniformly, completing one full turn every 8 s. A drone hovering above the lighthouse takes a photograph every 3 s, starting at an arbitrary instant. Consider the single straight line the beams form, when the photographs are shown one after the other, what do they show?</p>`,
+              options: {
+                A: `The line pointing in four directions, 37,5&deg; apart, rotating in the same sense of the real rotation`,
+                B: `The line always pointing in one fixed direction`,
+                C: `The line pointing in four directions, 45&deg; apart, rotating in the opposite sense of the real rotation`,
+                D: `The line pointing in four directions, 45&deg; apart, rotating in the same sense of the real rotation`,
+                E: `The line pointing back and forth in two different directions 90&deg; apart`
+              },
+              correct: 'C'
+            },
+            {
+              id: 'P03',
+              stem: `<p>A fan heater contains an electric coil that glows dull red when it is on. A fan blows room air across the hot coil and out on front, in the direction of a person sitting 2 m away. The person feels the warm air flow on their legs. The heat that warms the person’s legs is transferred MAINLY by:</p>`,
+              options: {
+                A: `convection`,
+                B: `a combination of convection and conduction`,
+                C: `conduction`,
+                D: `radiation`,
+                E: `a combination of radiation and conduction`
+              },
+              correct: 'A'
+            },
+            {
+              id: 'P04',
+              stem: `<p>Some workers use a frictionless ramp inclined at <span class="math">&alpha; = 30&deg;</span> to lift a stone block with a mass of <span class="math">2 &middot; 10<sup>4</sup> kg</span> from the ground up to a height of 5 m. Each worker performs a work equal to <span class="math">2 &middot; 10<sup>4</sup> J</span>. How many workers are involved? (Let the gravity acceleration <span class="math"><var>g</var> = 10 m/s<sup>2</sup></span>)</p>`,
+              options: {
+                A: `500`,
+                B: `500 000`,
+                C: `5 000`,
+                D: `50 000`,
+                E: `50`
+              },
+              correct: 'E'
+            },
+            {
+              id: 'P05',
+              stem: `<p>A standard working compass has a magnetized needle with two heads: one is labelled with “N” for North magnetic pole of the needle, the other with "S" for South magnetic pole of the needle.</p><p class="mt-2">With no magnetic fields other than Earth’s one, where does the “N”-head of the compass point towards?</p>`,
+              options: {
+                A: `Always towards the North pole of the Earth magnetic field`,
+                B: `Towards the South pole of the Earth magnetic field if one is in the Northern hemisphere, towards the North pole of the Earth magnetic field if one is in the Southern hemisphere`,
+                C: `Always towards the Earth centre`,
+                D: `Always towards the South pole of the Earth magnetic field`,
+                E: `Towards the North pole of the Earth magnetic field if one is in the Northern hemisphere, towards the South pole of the Earth magnetic field if one is in the Southern hemisphere`
+              },
+              correct: 'D'
+            }
+          ]
+        }
+      ];
+    }
+
+    function getDefaultUsers() {
+      return [
+        { id: 'u-admin-1', fullName: 'Main Administrator', username: 'admin', password: 'Admin@123', role: 'admin' },
+        { id: 'u-admin-2', fullName: 'Colleague Admin', username: 'colleague', password: 'Admin@456', role: 'admin' },
+        { id: 'u-cand-1', fullName: 'Candidate One', username: 'candidate1', password: 'Exam@123', role: 'candidate' },
+        { id: 'u-cand-2', fullName: 'Candidate Two', username: 'candidate2', password: 'Exam@456', role: 'candidate' }
+      ];
+    }
+
+    function getDefaultBranding() {
+      return {
+        companyName: 'Elmino Assessment Hub',
+        logoDataUrl: '',
+        maxViolations: 5
+      };
+    }
+
+    // ---------------------------------------------------------
+    // 3. STORAGE & STATE MANAGEMENT
+    // ---------------------------------------------------------
+    const KEYS = {
+      EXAM: 'cents_platform_exam_v2',
+      USERS: 'cents_platform_users_v2',
+      ATTEMPTS: 'cents_platform_attempts_v2',
+      BRANDING: 'cents_platform_branding_v2'
+    };
+
+    function safeGet(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeSet(key, val) {
+      try { window.localStorage.setItem(key, val); return true; } catch (e) { return false; }
+    }
+
+    function loadJson(key, fallback) {
+      const raw = safeGet(key);
+      if (!raw) return fallback;
+      try { return JSON.parse(raw); } catch (e) { return fallback; }
+    }
+
+    let examBank = loadJson(KEYS.EXAM, getDefaultExamData());
+    let usersList = loadJson(KEYS.USERS, getDefaultUsers());
+    let attemptsList = loadJson(KEYS.ATTEMPTS, []);
+    let brandingSettings = loadJson(KEYS.BRANDING, getDefaultBranding());
+
+    let currentUser = null;
+    let selectedSectionIds = examBank.map(s => s.id);
+    let activeSession = null;
+    let sectionTimerInterval = null;
+    let resultsExitInterval = null;
+    let adminDraftBank = null;
+    let lastViolationTriggerTime = 0;
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+    const TIMER_CIRCUMFERENCE = 2 * Math.PI * 82;
+    const ANSWERED_CIRCUMFERENCE = 2 * Math.PI * 68;
+    const EXIT_CIRCUMFERENCE = 2 * Math.PI * 20;
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatMMSS(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function getInitials(name) {
+      const parts = (name || 'CT').trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return 'CT';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const colors = {
+        info: 'bg-[#193242] text-white border-slate-700',
+        warn: 'bg-amber-500 text-slate-950 border-amber-600',
+        danger: 'bg-rose-600 text-white border-rose-700',
+        success: 'bg-emerald-600 text-white border-emerald-700'
+      };
+      el.className = `pointer-events-auto px-5 py-3 rounded-xl shadow-lg border text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function showView(viewId) {
+      ['view-login', 'view-welcome', 'view-exam', 'view-results', 'view-admin'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== viewId);
+      });
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function openHostingGuideModal() {
+      openModal('modal-hosting-guide');
+    }
+
+    // ---------------------------------------------------------
+    // 4. BRANDING APPLICATION
+    // ---------------------------------------------------------
+    function renderLogoSlot(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      if (brandingSettings.logoDataUrl) {
+        el.innerHTML = `<img src="${brandingSettings.logoDataUrl}" alt="Company Logo" class="w-full h-full object-contain p-1" />`;
+      } else {
+        el.innerHTML = `
+          <svg class="w-6 h-6 text-sky-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+          </svg>`;
+      }
+    }
+
+    function applyBrandingEverywhere() {
+      const name = brandingSettings.companyName || 'Elmino Assessment Hub';
+      document.getElementById('login-company-name').textContent = name;
+      document.getElementById('welcome-company-name').textContent = name;
+      document.getElementById('header-company-sub').textContent = name;
+      renderLogoSlot('login-company-logo');
+      renderLogoSlot('welcome-company-logo');
+      renderLogoSlot('admin-header-logo');
+    }
+
+    // ---------------------------------------------------------
+    // 5. AUTHENTICATION (USERNAME & PASSWORD)
+    // ---------------------------------------------------------
+    function fillDemoAccount(username, password) {
+      document.getElementById('login-username').value = username;
+      document.getElementById('login-password').value = password;
+      document.getElementById('login-error-box').classList.add('hidden');
+    }
+
+    function handleLoginSubmit(event) {
+      event.preventDefault();
+      const uVal = document.getElementById('login-username').value.trim();
+      const pVal = document.getElementById('login-password').value;
+      const errBox = document.getElementById('login-error-box');
+
+      const found = usersList.find(
+        u => u.username.toLowerCase() === uVal.toLowerCase() && u.password === pVal
+      );
+
+      if (!found) {
+        errBox.textContent = 'نام کاربری یا رمز عبور اشتباه است. لطفاً اطلاعات ورود را بررسی کنید.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      currentUser = found;
+      showToast(`خوش آمدید، ${found.fullName}`, 'success');
+
+      if (found.role === 'admin') {
+        openAdminPortal();
+      } else {
+        enterWelcomeSelectionView();
+      }
+    }
+
+    function logoutUser() {
+      clearInterval(sectionTimerInterval);
+      clearInterval(resultsExitInterval);
+      activeSession = null;
+      currentUser = null;
+      document.getElementById('login-password').value = '';
+      showView('view-login');
+    }
+
+    function enterWelcomeSelectionView() {
+      clearInterval(sectionTimerInterval);
+      clearInterval(resultsExitInterval);
+      activeSession = null;
+
+      document.getElementById('welcome-user-display').textContent =
+        `${currentUser.fullName} (@${currentUser.username})`;
+
+      const adminBtn = document.getElementById('btn-open-admin-from-welcome');
+      adminBtn.classList.toggle('hidden', currentUser.role !== 'admin');
+
+      // Ensure selectedSectionIds only contains valid current section IDs
+      const validIds = examBank.map(s => s.id);
+      selectedSectionIds = selectedSectionIds.filter(id => validIds.includes(id));
+      if (selectedSectionIds.length === 0 && validIds.length > 0) {
+        selectedSectionIds = [...validIds];
+      }
+
+      renderWelcomeTable();
+      showView('view-welcome');
+    }
+
+    // ---------------------------------------------------------
+    // 6. SECTION SELECTION BEFORE EXAM
+    // ---------------------------------------------------------
+    function toggleSectionSelection(secId) {
+      const idx = selectedSectionIds.indexOf(secId);
+      if (idx >= 0) {
+        selectedSectionIds.splice(idx, 1);
+      } else {
+        selectedSectionIds.push(secId);
+      }
+      renderWelcomeTable();
+    }
+
+    function selectAllSections(checked) {
+      selectedSectionIds = checked ? examBank.map(s => s.id) : [];
+      renderWelcomeTable();
+    }
+
+    function selectFirstNSections(n) {
+      selectedSectionIds = examBank.slice(0, n).map(s => s.id);
+      renderWelcomeTable();
+    }
+
+    function renderWelcomeTable() {
+      const tbody = document.getElementById('welcome-sections-tbody');
+      if (!tbody) return;
+
+      let totalQ = 0;
+      let totalMin = 0;
+
+      tbody.innerHTML = examBank.map(sec => {
+        const isChecked = selectedSectionIds.includes(sec.id);
+        const qCount = sec.questions.length;
+        const dur = Number(sec.durationMinutes) || 10;
+        if (isChecked) {
+          totalQ += qCount;
+          totalMin += dur;
+        }
+        return `
+          <tr onclick="toggleSectionSelection('${sec.id}')" class="hover:bg-slate-50/90 transition cursor-pointer ${isChecked ? '' : 'opacity-55'}">
+            <td class="py-3 px-4 text-center" onclick="event.stopPropagation()">
+              <input
+                type="checkbox"
+                ${isChecked ? 'checked' : ''}
+                onchange="toggleSectionSelection('${sec.id}')"
+                class="w-4 h-4 accent-[#1d8ece] rounded cursor-pointer"
+              />
+            </td>
+            <td class="py-3 px-4 font-semibold text-slate-800 flex items-center gap-2.5">
+              <span class="w-3.5 h-3.5 rounded-[4px] inline-block shrink-0" style="background-color: ${sec.badgeColor}"></span>
+              <span>${sec.title}</span>
+            </td>
+            <td class="py-3 px-4 text-center font-semibold text-slate-700">${qCount}</td>
+            <td class="py-3 px-4 text-center font-semibold text-slate-700">${dur}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('welcome-selected-count').textContent = `${selectedSectionIds.length}/${examBank.length}`;
+      document.getElementById('welcome-total-q').textContent = totalQ;
+      document.getElementById('welcome-total-min').textContent = `${totalMin} min`;
+      document.getElementById('btn-start-exam').disabled = selectedSectionIds.length === 0;
+    }
+
+    // ---------------------------------------------------------
+    // 7. START EXAM (ALWAYS SHUFFLES QUESTIONS & OPTIONS A-E)
+    // ---------------------------------------------------------
+    function startExam() {
+      if (selectedSectionIds.length === 0) {
+        showToast('Please select at least one section to start.', 'warn');
+        return;
+      }
+
+      const candidateName = currentUser ? currentUser.fullName : 'Candidate';
+      const candidateUsername = currentUser ? currentUser.username : 'guest';
+
+      const chosenSections = examBank.filter(sec => selectedSectionIds.includes(sec.id));
+
+      const preparedSections = chosenSections.map(sec => {
+        // 1. Always shuffle question order within each section
+        const shuffledQuestions = shuffleArray(deepClone(sec.questions)).map(q => {
+          // 2. Always shuffle option order (A-E) within each question
+          const entries = LETTERS.map(l => ({ origLetter: l, html: q.options[l] || '' }));
+          const shuffledOpts = shuffleArray(entries);
+          const newOpts = {};
+          let newCorrect = 'A';
+          shuffledOpts.forEach((item, idx) => {
+            const letter = LETTERS[idx];
+            newOpts[letter] = item.html;
+            if (item.origLetter === q.correct) {
+              newCorrect = letter;
+            }
+          });
+          return {
+            ...q,
+            options: newOpts,
+            correct: newCorrect,
+            selected: null,
+            flagged: false
+          };
+        });
+
+        const durationSec = (Number(sec.durationMinutes) || 10) * 60;
+        return {
+          id: sec.id,
+          title: sec.title,
+          badgeColor: sec.badgeColor,
+          durationMinutes: Number(sec.durationMinutes) || 10,
+          totalSeconds: durationSec,
+          remainingSeconds: durationSec,
+          timeSpentSeconds: 0,
+          questions: shuffledQuestions
+        };
+      });
+
+      activeSession = {
+        attemptId: 'ATT-' + Date.now(),
+        username: candidateUsername,
+        candidateName,
+        startedAt: new Date().toISOString(),
+        currentSectionIndex: 0,
+        currentQuestionIndex: 0,
+        sections: preparedSections,
+        violations: [],
+        finished: false
+      };
+
+      document.getElementById('header-candidate-name').textContent = candidateName;
+      document.getElementById('candidate-avatar').textContent = getInitials(candidateName);
+      updateProctorBadgeUI();
+
+      requestExamFullscreen();
+      clearInterval(resultsExitInterval);
+      showView('view-exam');
+      renderAllExamUI();
+      startSectionTimer();
+    }
+
+    function requestExamFullscreen() {
+      try {
+        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    // ---------------------------------------------------------
+    // 8. ANTI-CHEAT / FOCUS & FULLSCREEN MONITORING
+    // ---------------------------------------------------------
+    function recordProctorViolation(reason) {
+      if (!activeSession || activeSession.finished) return;
+      const now = Date.now();
+      if (now - lastViolationTriggerTime < 1200) return;
+      lastViolationTriggerTime = now;
+
+      const entry = {
+        time: new Date().toLocaleTimeString('fa-IR'),
+        section: activeSession.sections[activeSession.currentSectionIndex]?.title || '',
+        reason
+      };
+      activeSession.violations.push(entry);
+      updateProctorBadgeUI();
+
+      const count = activeSession.violations.length;
+      const maxV = Number(brandingSettings.maxViolations) || 5;
+
+      document.getElementById('proctor-modal-count').textContent =
+        `اخطار شماره ${count} از ${maxV}`;
+      document.getElementById('proctor-modal-reason').textContent =
+        `${reason} — این خروج در سوابق آزمون شما ثبت شد.`;
+      openModal('modal-proctor-warning');
+
+      if (count >= maxV) {
+        showToast('تعداد اخطارهای خروج از صفحه به حد مجاز رسید؛ آزمون به‌صورت خودکار ثبت شد.', 'danger');
+        setTimeout(() => {
+          closeModal('modal-proctor-warning');
+          finishExamNow(true);
+        }, 900);
+      }
+    }
+
+    function updateProctorBadgeUI() {
+      if (!activeSession) return;
+      const count = activeSession.violations.length;
+      const maxV = Number(brandingSettings.maxViolations) || 5;
+      const txt = document.getElementById('proctor-violation-text');
+      const dot = document.getElementById('proctor-status-dot');
+      if (txt) txt.textContent = `Focus & Fullscreen Monitored (${count}/${maxV} warnings)`;
+      if (dot) dot.className = count > 0 ? 'w-2 h-2 rounded-full bg-rose-500' : 'w-2 h-2 rounded-full bg-emerald-500';
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && activeSession && !activeSession.finished) {
+        recordProctorViolation('تغییر تب یا کوچک کردن پنجره مرورگر در حین آزمون');
+      }
+    });
+
+    window.addEventListener('blur', () => {
+      if (activeSession && !activeSession.finished) {
+        recordProctorViolation('خروج فوکوس از محیط آزمون (کلیک خارج از پنجره یا تغییر برنامه)');
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && activeSession && !activeSession.finished) {
+        recordProctorViolation('خروج از حالت تمام‌صفحه (Fullscreen) در حین آزمون');
+      }
+    });
+
+    // ---------------------------------------------------------
+    // 9. SECTION TIMER ENGINE
+    // ---------------------------------------------------------
+    function startSectionTimer() {
+      clearInterval(sectionTimerInterval);
+      updateTimerAndGaugeUI();
+      sectionTimerInterval = setInterval(() => {
+        if (!activeSession || activeSession.finished) {
+          clearInterval(sectionTimerInterval);
+          return;
+        }
+        const sec = activeSession.sections[activeSession.currentSectionIndex];
+        sec.remainingSeconds -= 1;
+        sec.timeSpentSeconds += 1;
+        updateTimerAndGaugeUI();
+
+        if (sec.remainingSeconds <= 0) {
+          clearInterval(sectionTimerInterval);
+          if (activeSession.currentSectionIndex < activeSession.sections.length - 1) {
+            showToast(`Time is up for ${sec.title}! Moving to next section...`, 'warn');
+            advanceToNextSection();
+          } else {
+            showToast('Time is up! Submitting your exam...', 'warn');
+            finishExamNow(false);
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerAndGaugeUI() {
+      if (!activeSession) return;
+      const sec = activeSession.sections[activeSession.currentSectionIndex];
+      const totalQ = sec.questions.length;
+      const answeredCount = sec.questions.filter(q => q.selected !== null).length;
+
+      const timeStr = formatMMSS(sec.remainingSeconds);
+      const ansStr = `${answeredCount}/${totalQ}`;
+
+      const deskTimer = document.getElementById('desktop-timer-display');
+      const mobTimer = document.getElementById('mobile-timer-display');
+      if (deskTimer) {
+        deskTimer.textContent = timeStr;
+        deskTimer.classList.toggle('text-red-600', sec.remainingSeconds <= 60);
+        deskTimer.classList.toggle('text-[#193242]', sec.remainingSeconds > 60);
+      }
+      if (mobTimer) mobTimer.textContent = timeStr;
+
+      const deskAns = document.getElementById('desktop-answered-display');
+      const mobAns = document.getElementById('mobile-answered-display');
+      if (deskAns) deskAns.textContent = ansStr;
+      if (mobAns) mobAns.textContent = ansStr;
+
+      const timerRatio = sec.totalSeconds > 0 ? Math.max(0, sec.remainingSeconds / sec.totalSeconds) : 0;
+      const timerArc = document.getElementById('svg-timer-arc');
+      if (timerArc) {
+        timerArc.style.strokeDasharray = TIMER_CIRCUMFERENCE.toFixed(2);
+        timerArc.style.strokeDashoffset = (TIMER_CIRCUMFERENCE * (1 - timerRatio)).toFixed(2);
+        timerArc.setAttribute('stroke', sec.remainingSeconds <= 60 ? '#dc2626' : '#193242');
+      }
+
+      const ansRatio = totalQ > 0 ? answeredCount / totalQ : 0;
+      const ansArc = document.getElementById('svg-answered-arc');
+      if (ansArc) {
+        ansArc.style.strokeDasharray = ANSWERED_CIRCUMFERENCE.toFixed(2);
+        ansArc.style.strokeDashoffset = (ANSWERED_CIRCUMFERENCE * (1 - ansRatio)).toFixed(2);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 10. EXAM UI RENDERING
+    // ---------------------------------------------------------
+    function renderAllExamUI() {
+      renderLeftSidebar();
+      renderCurrentQuestion();
+      updateTimerAndGaugeUI();
+    }
+
+    function renderLeftSidebar() {
+      const container = document.getElementById('left-sections-stack');
+      if (!container || !activeSession) return;
+
+      const curSecIdx = activeSession.currentSectionIndex;
+      const curQIdx = activeSession.currentQuestionIndex;
+      const isLastSection = curSecIdx === activeSession.sections.length - 1;
+
+      container.innerHTML = activeSession.sections.map((sec, sIdx) => {
+        if (sIdx < curSecIdx) {
+          return `
+            <div class="px-3.5 py-2.5 rounded-xl bg-slate-200/75 border border-slate-300/80 text-slate-400 text-[11px] font-bold uppercase tracking-wide flex items-center justify-between select-none">
+              <span class="truncate">${sec.title}</span>
+              <svg class="w-3.5 h-3.5 shrink-0 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+          `;
+        }
+
+        if (sIdx === curSecIdx) {
+          const gridButtons = sec.questions.map((q, qIdx) => {
+            const isCurrent = qIdx === curQIdx;
+            const isAnswered = q.selected !== null;
+            const isFlagged = q.flagged;
+
+            let btnStyle = 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-transparent';
+            if (isAnswered) {
+              btnStyle = 'bg-[#1d8ece] text-white hover:bg-[#177ab3] border-[#1d8ece]';
+            }
+            if (isCurrent) {
+              btnStyle += ' ring-2 ring-[#193242] ring-offset-1 font-extrabold';
+            }
+
+            const flagDot = isFlagged
+              ? `<span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-amber-500 border border-white"></span>`
+              : '';
+
+            return `
+              <button
+                onclick="jumpToQuestion(${qIdx})"
+                class="relative h-8 rounded-lg border text-xs font-bold flex items-center justify-center transition cursor-pointer ${btnStyle}"
+              >
+                ${qIdx + 1}
+                ${flagDot}
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="bg-white rounded-xl border border-[#cfd8e0] shadow-sm overflow-hidden">
+              <div class="px-3.5 py-3 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/70">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-[3px] shrink-0" style="background-color: ${sec.badgeColor}"></span>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wide text-[#193242] leading-tight">${sec.title}</span>
+                </div>
+                <button onclick="openSectionInfoModal()" title="Section rules" class="w-5 h-5 rounded-full border border-slate-400 text-slate-500 hover:text-slate-800 text-[11px] font-bold flex items-center justify-center shrink-0 cursor-pointer">
+                  i
+                </button>
+              </div>
+              <div class="p-3 grid grid-cols-5 gap-1.5">
+                ${gridButtons}
+              </div>
+            </div>
+            <button
+              onclick="promptEndSection()"
+              class="w-full py-2.5 px-4 rounded-xl bg-[#6c92b4] hover:bg-[#547a9c] text-white text-xs font-extrabold uppercase tracking-wider shadow-sm transition cursor-pointer mt-0.5 mb-1"
+            >
+              ${isLastSection ? 'FINISH EXAM' : 'END SECTION'}
+            </button>
+          `;
+        }
+
+        return `
+          <div class="px-3.5 py-2.5 rounded-xl bg-white/60 border border-slate-300/70 text-slate-500 text-[11px] font-bold uppercase tracking-wide flex items-center gap-2 select-none">
+            <span class="w-2.5 h-2.5 rounded-[3px] shrink-0 opacity-60" style="background-color: ${sec.badgeColor}"></span>
+            <span class="truncate">${sec.title}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCurrentQuestion() {
+      if (!activeSession) return;
+      const sec = activeSession.sections[activeSession.currentSectionIndex];
+      const qIdx = activeSession.currentQuestionIndex;
+      const q = sec.questions[qIdx];
+
+      document.getElementById('q-number-badge').textContent = String(qIdx + 1).padStart(2, '0');
+      document.getElementById('q-section-pill').textContent = sec.title;
+
+      const clearBtn = document.getElementById('btn-clear-answer');
+      if (clearBtn) clearBtn.classList.toggle('hidden', q.selected === null);
+
+      const flagBtn = document.getElementById('btn-flag-q');
+      const flagDot = document.getElementById('flag-inner-dot');
+      if (flagBtn && flagDot) {
+        flagDot.classList.toggle('hidden', !q.flagged);
+        flagBtn.classList.toggle('border-amber-500', q.flagged);
+        flagBtn.classList.toggle('border-slate-500', !q.flagged);
+      }
+
+      const stemEl = document.getElementById('q-stem-container');
+      let imgHtml = '';
+      if (q.imageDataUrl) {
+        imgHtml = `<div class="my-4 flex justify-center"><img src="${q.imageDataUrl}" alt="Question diagram" class="max-w-full max-h-[340px] rounded-lg border border-slate-200 shadow-sm" /></div>`;
+      }
+      stemEl.innerHTML = (q.stem || '') + imgHtml;
+
+      const optsEl = document.getElementById('q-options-container');
+      optsEl.innerHTML = LETTERS.map(letter => {
+        const isSelected = q.selected === letter;
+        const badgeCls = isSelected
+          ? 'bg-[#1d8ece] text-white border-[#1d8ece]'
+          : 'bg-[#d8dee4] text-slate-700 border-transparent';
+        const rowCls = isSelected
+          ? 'bg-[#f0f7fc] border-[#1d8ece]/60'
+          : 'bg-transparent border-transparent hover:bg-slate-50';
+        return `
+          <div
+            onclick="selectOption('${letter}')"
+            class="opt-row flex items-start gap-4 p-2.5 rounded-xl border cursor-pointer ${rowCls}"
+          >
+            <div class="w-9 h-9 rounded-full border flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 transition ${badgeCls}">
+              ${letter}
+            </div>
+            <div class="pt-1.5 text-slate-800 leading-relaxed flex-1">
+              ${q.options[letter] || ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('btn-prev-q').disabled = qIdx === 0;
+      document.getElementById('btn-next-q').disabled = qIdx === sec.questions.length - 1;
+
+      const scrollBox = document.getElementById('question-scroll-box');
+      if (scrollBox) {
+        scrollBox.scrollTop = 0;
+        setTimeout(checkQuestionScroll, 40);
+      }
+    }
+
+    function checkQuestionScroll() {
+      const box = document.getElementById('question-scroll-box');
+      const hint = document.getElementById('scroll-more-hint');
+      if (!box || !hint) return;
+      const hasMore = box.scrollHeight - box.scrollTop - box.clientHeight > 18;
+      hint.classList.toggle('hidden', !hasMore);
+    }
+
+    function selectOption(letter) {
+      if (!activeSession || activeSession.finished) return;
+      const q = activeSession.sections[activeSession.currentSectionIndex].questions[activeSession.currentQuestionIndex];
+      q.selected = (q.selected === letter) ? null : letter;
+      renderAllExamUI();
+    }
+
+    function clearCurrentAnswer() {
+      if (!activeSession || activeSession.finished) return;
+      const q = activeSession.sections[activeSession.currentSectionIndex].questions[activeSession.currentQuestionIndex];
+      q.selected = null;
+      renderAllExamUI();
+    }
+
+    function toggleFlagCurrentQuestion() {
+      if (!activeSession || activeSession.finished) return;
+      const q = activeSession.sections[activeSession.currentSectionIndex].questions[activeSession.currentQuestionIndex];
+      q.flagged = !q.flagged;
+      renderAllExamUI();
+    }
+
+    function jumpToQuestion(qIdx) {
+      if (!activeSession || activeSession.finished) return;
+      const sec = activeSession.sections[activeSession.currentSectionIndex];
+      if (qIdx >= 0 && qIdx < sec.questions.length) {
+        activeSession.currentQuestionIndex = qIdx;
+        renderAllExamUI();
+      }
+    }
+
+    function navigateQuestion(delta) {
+      if (!activeSession || activeSession.finished) return;
+      jumpToQuestion(activeSession.currentQuestionIndex + delta);
+    }
+
+    // ---------------------------------------------------------
+    // 11. SECTION PROGRESSION & SAVING ATTEMPT FOR ADMIN
+    // ---------------------------------------------------------
+    function promptEndSection() {
+      if (!activeSession || activeSession.finished) return;
+      const sec = activeSession.sections[activeSession.currentSectionIndex];
+      const isLast = activeSession.currentSectionIndex === activeSession.sections.length - 1;
+      const answered = sec.questions.filter(q => q.selected !== null).length;
+      const unanswered = sec.questions.length - answered;
+
+      document.getElementById('end-modal-title').textContent = isLast
+        ? 'Confirm Finish Exam'
+        : `End Section: ${sec.title}`;
+      document.getElementById('end-modal-desc').innerHTML = isLast
+        ? `Are you sure you want to submit your exam and view your official <strong>Test results</strong>?`
+        : `Are you sure you want to finish <strong>${sec.title}</strong> and proceed to the next section? You <strong>cannot</strong> return to this section.`;
+      document.getElementById('end-modal-stats').innerHTML = `
+        <span>Answered: <strong class="text-[#1d8ece]">${answered} / ${sec.questions.length}</strong></span>
+        <span>Unanswered: <strong class="text-slate-700">${unanswered}</strong></span>
+        <span>Time left: <strong>${formatMMSS(sec.remainingSeconds)}</strong></span>
+      `;
+      openModal('modal-end-section');
+    }
+
+    function confirmAdvanceSection() {
+      closeModal('modal-end-section');
+      if (!activeSession || activeSession.finished) return;
+      if (activeSession.currentSectionIndex < activeSession.sections.length - 1) {
+        advanceToNextSection();
+      } else {
+        finishExamNow(false);
+      }
+    }
+
+    function advanceToNextSection() {
+      activeSession.currentSectionIndex += 1;
+      activeSession.currentQuestionIndex = 0;
+      renderAllExamUI();
+      startSectionTimer();
+    }
+
+    function finishExamNow(autoByViolation = false) {
+      closeModal('modal-settings');
+      closeModal('modal-end-section');
+      if (!activeSession || activeSession.finished) return;
+
+      activeSession.finished = true;
+      activeSession.finishedAt = new Date().toISOString();
+      activeSession.autoSubmitted = autoByViolation;
+      clearInterval(sectionTimerInterval);
+
+      // Compute stats & persist attempt in localStorage for Admin portal
+      let totalCorrect = 0, totalIncorrect = 0, totalUnanswered = 0, totalTimeSpent = 0;
+      const sectionSummaries = activeSession.sections.map(sec => {
+        let c = 0, inc = 0, un = 0;
+        sec.questions.forEach(q => {
+          if (q.selected === null) un++;
+          else if (q.selected === q.correct) c++;
+          else inc++;
+        });
+        totalCorrect += c;
+        totalIncorrect += inc;
+        totalUnanswered += un;
+        totalTimeSpent += (sec.timeSpentSeconds || 0);
+        return {
+          id: sec.id,
+          title: sec.title,
+          badgeColor: sec.badgeColor,
+          correct: c,
+          incorrect: inc,
+          unanswered: un,
+          timeSpentSeconds: sec.timeSpentSeconds || 0
+        };
+      });
+
+      const attemptRecord = {
+        attemptId: activeSession.attemptId,
+        username: activeSession.username,
+        candidateName: activeSession.candidateName,
+        startedAt: activeSession.startedAt,
+        finishedAt: activeSession.finishedAt,
+        autoSubmitted: autoByViolation,
+        totalCorrect,
+        totalIncorrect,
+        totalUnanswered,
+        totalTimeSpent,
+        violations: activeSession.violations,
+        sectionSummaries,
+        sectionsDetail: activeSession.sections.map(sec => ({
+          title: sec.title,
+          questions: sec.questions.map(q => ({
+            id: q.id,
+            stem: q.stem,
+            options: q.options,
+            selected: q.selected,
+            correct: q.correct
+          }))
+        }))
+      };
+
+      attemptsList.unshift(attemptRecord);
+      safeSet(KEYS.ATTEMPTS, JSON.stringify(attemptsList));
+
+      renderResultsScreen(attemptRecord);
+      showView('view-results');
+      startResultsAutoExitTimer();
+    }
+
+    // ---------------------------------------------------------
+    // 12. RESULTS SCORECARD & REVIEW
+    // ---------------------------------------------------------
+    function renderResultsScreen(record) {
+      const data = record || attemptsList[0];
+      if (!data) return;
+
+      document.getElementById('results-candidate-tag').textContent =
+        `Candidate: ${data.candidateName} (@${data.username})  •  ${brandingSettings.companyName}`;
+
+      const vCount = (data.violations || []).length;
+      document.getElementById('results-violation-summary').textContent =
+        `Proctor Warnings / Tab Exits: ${vCount}  •  Total Time Spent: ${formatMMSS(data.totalTimeSpent || 0)}`;
+
+      const tbody = document.getElementById('results-table-body');
+      tbody.innerHTML = data.sectionSummaries.map(sec => `
+        <tr>
+          <td class="py-3.5 px-3 flex items-center gap-3">
+            <span class="w-[18px] h-[18px] rounded-[5px] inline-block shrink-0" style="background-color: ${sec.badgeColor}"></span>
+            <span class="uppercase tracking-wide font-semibold text-slate-800">${sec.title}</span>
+          </td>
+          <td class="py-3.5 px-3 text-center tabular-nums">${sec.correct}</td>
+          <td class="py-3.5 px-3 text-center tabular-nums">${sec.incorrect}</td>
+          <td class="py-3.5 px-3 text-center tabular-nums">${sec.unanswered}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('res-total-correct').textContent = data.totalCorrect;
+      document.getElementById('res-total-incorrect').textContent = data.totalIncorrect;
+      document.getElementById('res-total-unanswered').textContent = data.totalUnanswered;
+
+      const reviewPanel = document.getElementById('detailed-review-panel');
+      reviewPanel.classList.add('hidden');
+      reviewPanel.innerHTML = '';
+      document.getElementById('btn-review-label').textContent = 'Show Detailed Answer Key & Review';
+    }
+
+    function toggleDetailedReview() {
+      const panel = document.getElementById('detailed-review-panel');
+      const label = document.getElementById('btn-review-label');
+      const data = activeSession ? {
+        sectionsDetail: activeSession.sections.map(sec => ({
+          title: sec.title,
+          questions: sec.questions
+        }))
+      } : attemptsList[0];
+      if (!panel || !data) return;
+
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.innerHTML = data.sectionsDetail.map(sec => {
+          const items = sec.questions.map((q, idx) => {
+            const isUn = q.selected === null;
+            const isOk = q.selected === q.correct;
+            const statusBadge = isUn
+              ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">UNANSWERED</span>`
+              : isOk
+                ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">CORRECT</span>`
+                : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">INCORRECT</span>`;
+
+            const optsHtml = LETTERS.map(l => {
+              let cls = 'border-slate-200 bg-white text-slate-700';
+              let tag = '';
+              if (l === q.correct) {
+                cls = 'border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold';
+                tag = '<span class="ml-auto text-[11px] font-bold text-emerald-700">✓ Correct Key</span>';
+              } else if (l === q.selected && !isOk) {
+                cls = 'border-rose-400 bg-rose-50 text-rose-950';
+                tag = '<span class="ml-auto text-[11px] font-bold text-rose-700">✗ Your Choice</span>';
+              }
+              return `
+                <div class="flex items-start gap-2.5 px-3 py-2 rounded-lg border text-sm ${cls}">
+                  <strong class="shrink-0">${l}.</strong>
+                  <div class="flex-1">${q.options[l] || ''}</div>
+                  ${tag}
+                </div>
+              `;
+            }).join('');
+
+            return `
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-extrabold text-[#1d70b8]">Question ${String(idx + 1).padStart(2, '0')}</span>
+                  ${statusBadge}
+                </div>
+                <div class="text-sm text-slate-800 leading-relaxed">${q.stem}</div>
+                <div class="space-y-1.5">${optsHtml}</div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="space-y-3">
+              <h3 class="text-base font-extrabold uppercase tracking-wide text-[#193242] border-b border-slate-200 pb-2">${sec.title}</h3>
+              <div class="space-y-4">${items}</div>
+            </div>
+          `;
+        }).join('');
+
+        panel.classList.remove('hidden');
+        label.textContent = 'Hide Detailed Answer Key & Review';
+      } else {
+        panel.classList.add('hidden');
+        label.textContent = 'Show Detailed Answer Key & Review';
+      }
+    }
+
+    function startResultsAutoExitTimer() {
+      clearInterval(resultsExitInterval);
+      let secsLeft = 300;
+      const timerEl = document.getElementById('results-exit-timer');
+      const arcEl = document.getElementById('results-exit-arc');
+
+      const updateExitUi = () => {
+        if (timerEl) timerEl.textContent = formatMMSS(secsLeft);
+        if (arcEl) {
+          arcEl.style.strokeDasharray = EXIT_CIRCUMFERENCE.toFixed(2);
+          arcEl.style.strokeDashoffset = (EXIT_CIRCUMFERENCE * (1 - secsLeft / 300)).toFixed(2);
+        }
+      };
+
+      updateExitUi();
+      resultsExitInterval = setInterval(() => {
+        secsLeft -= 1;
+        updateExitUi();
+        if (secsLeft <= 0) {
+          clearInterval(resultsExitInterval);
+          exitToHome();
+        }
+      }, 1000);
+    }
+
+    function exitToHome() {
+      clearInterval(sectionTimerInterval);
+      clearInterval(resultsExitInterval);
+      activeSession = null;
+      if (!currentUser) {
+        showView('view-login');
+        return;
+      }
+      enterWelcomeSelectionView();
+    }
+
+    // ---------------------------------------------------------
+    // 13. EXAM HELPERS & FONT SCALE
+    // ---------------------------------------------------------
+    function openSectionInfoModal() { openModal('modal-section-info'); }
+    function openDisplaySettingsModal() { openModal('modal-settings'); }
+
+    function setFontScale(scale) {
+      document.body.classList.remove('scale-normal', 'scale-large', 'scale-xlarge');
+      document.body.classList.add(`scale-${scale}`);
+      ['normal', 'large', 'xlarge'].forEach(s => {
+        const btn = document.getElementById(`font-btn-${s}`);
+        if (!btn) return;
+        const active = s === scale;
+        btn.className = active
+          ? 'py-2 rounded-lg border text-sm font-semibold cursor-pointer bg-[#193242] text-white border-[#193242]'
+          : 'py-2 rounded-lg border text-sm font-semibold cursor-pointer bg-white text-slate-700 border-slate-300';
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 14. ADMIN PORTAL: ANALYTICS, QUESTIONS, USERS & BRANDING
+    // ---------------------------------------------------------
+    function openAdminPortal() {
+      if (!currentUser || currentUser.role !== 'admin') {
+        showToast('فقط کاربران دارای سطح دسترسی ادمین می‌توانند وارد این بخش شوند.', 'warn');
+        return;
+      }
+      document.getElementById('admin-active-user').textContent =
+        `${currentUser.fullName} (@${currentUser.username})`;
+
+      adminDraftBank = deepClone(examBank);
+      const select = document.getElementById('admin-section-select');
+      select.innerHTML = adminDraftBank.map((sec, idx) =>
+        `<option value="${idx}">${sec.title} (${sec.questions.length} سوال)</option>`
+      ).join('');
+      select.value = '0';
+
+      renderAdminAttempts();
+      renderAdminSectionEditor();
+      renderAdminUsersTable();
+      renderAdminBrandingTab();
+
+      switchAdminTab('attempts');
+      showView('view-admin');
+    }
+
+    function switchAdminTab(tabName) {
+      ['attempts', 'questions', 'users', 'branding'].forEach(t => {
+        const panel = document.getElementById(`admin-panel-${t}`);
+        const btn = document.getElementById(`admin-tab-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== tabName);
+        if (btn) {
+          btn.className = (t === tabName)
+            ? 'admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#193242] text-white cursor-pointer'
+            : 'admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+        }
+      });
+    }
+
+    // --- Tab 1: Candidate Attempts ---
+    function renderAdminAttempts() {
+      const container = document.getElementById('admin-attempts-list');
+      if (!container) return;
+
+      if (!attemptsList.length) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">
+            هنوز هیچ کارنامه‌ای ثبت نشده است. با یک حساب داوطلب (مثلا <code>candidate1</code>) وارد شوید و آزمون را انجام دهید تا گزارش کامل آن اینجا نمایش داده شود.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = attemptsList.map((att, idx) => {
+        const secRows = att.sectionSummaries.map(s => `
+          <tr class="border-t border-slate-100 text-xs">
+            <td class="py-2 px-3 font-bold text-slate-800">${s.title}</td>
+            <td class="py-2 px-3 text-center text-emerald-700 font-bold">${s.correct}</td>
+            <td class="py-2 px-3 text-center text-rose-700 font-bold">${s.incorrect}</td>
+            <td class="py-2 px-3 text-center text-slate-600 font-bold">${s.unanswered}</td>
+            <td class="py-2 px-3 text-center font-mono">${formatMMSS(s.timeSpentSeconds)}</td>
+          </tr>
+        `).join('');
+
+        const violationsHtml = (att.violations && att.violations.length > 0)
+          ? `<div class="bg-rose-50 border border-rose-200 rounded-xl p-3 space-y-1 text-xs text-rose-800">
+               <div class="font-extrabold">سوابق خروج از صفحه / اخطارها (${att.violations.length} بار):</div>
+               ${att.violations.map(v => `<div>• [${v.time}] در سکشن ${v.section}: ${v.reason}</div>`).join('')}
+             </div>`
+          : `<div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-xs text-emerald-800 font-semibold">
+               ✓ بدون هیچ‌گونه خروج از تب یا تخلف نظارتی
+             </div>`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div>
+                <div class="text-base font-extrabold text-[#193242]">
+                  ${att.candidateName} <span class="text-xs font-mono text-slate-500">(@${att.username})</span>
+                </div>
+                <div class="text-xs text-slate-500 mt-0.5">
+                  زمان ثبت: ${new Date(att.finishedAt || att.startedAt).toLocaleString('fa-IR')} • مدت کل: ${formatMMSS(att.totalTimeSpent || 0)}
+                  ${att.autoSubmitted ? ' • <span class="text-rose-600 font-bold">ثبت خودکار به دلیل اخطار نظارتی</span>' : ''}
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 text-xs font-extrabold">
+                <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800">درست: ${att.totalCorrect}</span>
+                <span class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800">غلط: ${att.totalIncorrect}</span>
+                <span class="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-800">نزده: ${att.totalUnanswered}</span>
+                <button onclick="toggleAttemptAnswersDrawer(${idx})" class="px-3 py-1.5 rounded-xl bg-[#1d8ece] hover:bg-[#1676ad] text-white cursor-pointer">
+                  پاسخ تک‌تک سوالات
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-slate-600 text-[11px] font-extrabold">
+                    <th class="py-2 px-3">سکشن</th>
+                    <th class="py-2 px-3 text-center">درست</th>
+                    <th class="py-2 px-3 text-center">غلط</th>
+                    <th class="py-2 px-3 text-center">نزده</th>
+                    <th class="py-2 px-3 text-center">زمان صرف‌شده</th>
+                  </tr>
+                </thead>
+                <tbody>${secRows}</tbody>
+              </table>
+            </div>
+
+            ${violationsHtml}
+
+            <div id="attempt-drawer-${idx}" class="hidden pt-3 border-t border-slate-200 space-y-3 max-h-[420px] overflow-y-auto"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleAttemptAnswersDrawer(attemptIdx) {
+      const drawer = document.getElementById(`attempt-drawer-${attemptIdx}`);
+      const att = attemptsList[attemptIdx];
+      if (!drawer || !att) return;
+
+      if (!drawer.classList.contains('hidden')) {
+        drawer.classList.add('hidden');
+        return;
+      }
+
+      drawer.innerHTML = att.sectionsDetail.map(sec => `
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-[#193242] bg-slate-100 px-3 py-1.5 rounded-lg">${sec.title}</div>
+          ${sec.questions.map((q, qI) => {
+            const st = q.selected === null
+              ? '<span class="text-slate-500 font-bold">نزده</span>'
+              : q.selected === q.correct
+                ? `<span class="text-emerald-700 font-bold">درست (${q.selected})</span>`
+                : `<span class="text-rose-700 font-bold">غلط: انتخاب ${q.selected} | کلید: ${q.correct}</span>`;
+            return `
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/50 text-xs space-y-1.5" dir="ltr">
+                <div class="flex items-center justify-between font-bold">
+                  <span>Q${qI + 1} (${q.id})</span>
+                  <span dir="rtl">${st}</span>
+                </div>
+                <div class="text-slate-800">${q.stem}</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+
+      drawer.classList.remove('hidden');
+    }
+
+    function exportAttemptsJson() {
+      const blob = new Blob([JSON.stringify(attemptsList, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'CEnT-S_Candidate_Attempts.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearAllAttempts() {
+      if (!confirm('آیا تمام سوابق و کارنامه‌های ثبت‌شده پاک شوند؟')) return;
+      attemptsList = [];
+      safeSet(KEYS.ATTEMPTS, JSON.stringify(attemptsList));
+      renderAdminAttempts();
+      showToast('تاریخچه تلاش‌ها پاک شد.', 'info');
+    }
+
+    // --- Tab 2: Question & Section Editor ---
+    function renderAdminSectionEditor() {
+      const sIdx = Number(document.getElementById('admin-section-select').value) || 0;
+      const sec = adminDraftBank[sIdx];
+      if (!sec) return;
+      document.getElementById('admin-section-duration').value = sec.durationMinutes;
+
+      const listEl = document.getElementById('admin-questions-list');
+      if (sec.questions.length === 0) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 text-sm">سوالی در این سکشن ثبت نشده است.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = sec.questions.map((q, qIdx) => {
+        const optInputs = LETTERS.map(l => `
+          <div class="flex items-center gap-2" dir="ltr">
+            <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center shrink-0">${l}</span>
+            <input
+              type="text"
+              value="${escapeAttr(q.options[l] || '')}"
+              onchange="updateAdminOption(${sIdx}, ${qIdx}, '${l}', this.value)"
+              class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono bg-white"
+            />
+          </div>
+        `).join('');
+
+        const correctOptions = LETTERS.map(l =>
+          `<option value="${l}" ${q.correct === l ? 'selected' : ''}>گزینه ${l}</option>`
+        ).join('');
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-[#193242] text-white text-xs font-bold">سوال ${qIdx + 1}</span>
+                <label class="text-xs font-bold text-slate-600 mr-2">پاسخ صحیح:</label>
+                <select onchange="updateAdminCorrect(${sIdx}, ${qIdx}, this.value)" class="px-2.5 py-1 rounded-lg border border-emerald-400 bg-emerald-50 text-emerald-900 text-xs font-bold">
+                  ${correctOptions}
+                </select>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                  آپلود تصویر
+                  <input type="file" accept="image/*" onchange="uploadAdminQuestionImage(event, ${sIdx}, ${qIdx})" class="hidden" />
+                </label>
+                ${q.imageDataUrl ? `<button onclick="removeAdminQuestionImage(${sIdx}, ${qIdx})" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer">حذف تصویر</button>` : ''}
+                <button onclick="deleteAdminQuestion(${sIdx}, ${qIdx})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">حذف سوال</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">متن صورت سوال:</label>
+              <textarea
+                rows="3"
+                dir="ltr"
+                onchange="updateAdminStem(${sIdx}, ${qIdx}, this.value)"
+                class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs font-mono bg-slate-50/50"
+              >${escapeHtml(q.stem || '')}</textarea>
+            </div>
+
+            ${q.imageDataUrl ? `<div class="flex justify-center"><img src="${q.imageDataUrl}" class="max-h-36 rounded border" /></div>` : ''}
+
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold text-slate-600">گزینه‌ها (A تا E):</label>
+              ${optInputs}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/"/g, '&quot;');
+    }
+
+    function updateAdminSectionDuration() {
+      const sIdx = Number(document.getElementById('admin-section-select').value) || 0;
+      const val = Math.max(1, Number(document.getElementById('admin-section-duration').value) || 10);
+      adminDraftBank[sIdx].durationMinutes = val;
+    }
+
+    function updateAdminStem(sIdx, qIdx, val) { adminDraftBank[sIdx].questions[qIdx].stem = val; }
+    function updateAdminOption(sIdx, qIdx, letter, val) { adminDraftBank[sIdx].questions[qIdx].options[letter] = val; }
+    function updateAdminCorrect(sIdx, qIdx, letter) { adminDraftBank[sIdx].questions[qIdx].correct = letter; }
+
+    function uploadAdminQuestionImage(event, sIdx, qIdx) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        adminDraftBank[sIdx].questions[qIdx].imageDataUrl = e.target.result;
+        renderAdminSectionEditor();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeAdminQuestionImage(sIdx, qIdx) {
+      delete adminDraftBank[sIdx].questions[qIdx].imageDataUrl;
+      renderAdminSectionEditor();
+    }
+
+    function addNewQuestionToAdminSection() {
+      const sIdx = Number(document.getElementById('admin-section-select').value) || 0;
+      const sec = adminDraftBank[sIdx];
+      sec.questions.push({
+        id: `${sec.id.toUpperCase()}_${Date.now()}`,
+        stem: `<p>New question text here...</p>`,
+        options: { A: 'Option A', B: 'Option B', C: 'Option C', D: 'Option D', E: 'Option E' },
+        correct: 'A'
+      });
+      renderAdminSectionEditor();
+    }
+
+    function deleteAdminQuestion(sIdx, qIdx) {
+      if (!confirm('آیا از حذف این سوال مطمئن هستید؟')) return;
+      adminDraftBank[sIdx].questions.splice(qIdx, 1);
+      renderAdminSectionEditor();
+    }
+
+    function saveAdminExamChanges() {
+      examBank = deepClone(adminDraftBank);
+      safeSet(KEYS.EXAM, JSON.stringify(examBank));
+      showToast('تغییرات سوالات و تایم سکشن‌ها ذخیره شد.', 'success');
+    }
+
+    function exportExamJson() {
+      const blob = new Blob([JSON.stringify(adminDraftBank, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'CEnT-S_Exam_Bank.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importExamJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('Invalid');
+          adminDraftBank = parsed;
+          const select = document.getElementById('admin-section-select');
+          select.innerHTML = adminDraftBank.map((sec, idx) =>
+            `<option value="${idx}">${sec.title} (${sec.questions.length} سوال)</option>`
+          ).join('');
+          select.value = '0';
+          renderAdminSectionEditor();
+          showToast('فایل سوالات بارگذاری شد. برای ثبت نهایی دکمه ذخیره را بزنید.', 'success');
+        } catch (err) {
+          showToast('فایل JSON معتبر نیست.', 'danger');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDefaultExamData() {
+      if (!confirm('آیا ۶۵ سوال اصلی بازگردانی شوند؟')) return;
+      adminDraftBank = getDefaultExamData();
+      examBank = deepClone(adminDraftBank);
+      safeSet(KEYS.EXAM, JSON.stringify(examBank));
+      const select = document.getElementById('admin-section-select');
+      select.innerHTML = adminDraftBank.map((sec, idx) =>
+        `<option value="${idx}">${sec.title} (${sec.questions.length} سوال)</option>`
+      ).join('');
+      select.value = '0';
+      renderAdminSectionEditor();
+      showToast('۶۵ سوال اصلی بازگردانی شدند.', 'success');
+    }
+
+    // --- Tab 3: Users & Multi-Admin ---
+    function createUserAccount(event) {
+      event.preventDefault();
+      const fullName = document.getElementById('new-user-fullname').value.trim();
+      const username = document.getElementById('new-user-username').value.trim();
+      const password = document.getElementById('new-user-password').value;
+      const role = document.getElementById('new-user-role').value;
+
+      if (usersList.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        showToast('این نام کاربری قبلاً ثبت شده است.', 'warn');
+        return;
+      }
+
+      usersList.push({
+        id: 'u-' + Date.now(),
+        fullName,
+        username,
+        password,
+        role
+      });
+      safeSet(KEYS.USERS, JSON.stringify(usersList));
+
+      document.getElementById('new-user-fullname').value = '';
+      document.getElementById('new-user-username').value = '';
+      document.getElementById('new-user-password').value = '';
+
+      renderAdminUsersTable();
+      showToast(`حساب کاربری ${username} ایجاد شد.`, 'success');
+    }
+
+    function renderAdminUsersTable() {
+      const tbody = document.getElementById('admin-users-tbody');
+      if (!tbody) return;
+
+      tbody.innerHTML = usersList.map((u, idx) => `
+        <tr>
+          <td class="py-3 px-4 font-semibold text-slate-800">${escapeHtml(u.fullName)}</td>
+          <td class="py-3 px-4 font-mono text-xs">${escapeHtml(u.username)}</td>
+          <td class="py-3 px-4 font-mono text-xs">
+            <input
+              type="text"
+              value="${escapeAttr(u.password)}"
+              onchange="updateUserPassword(${idx}, this.value)"
+              class="px-2.5 py-1 rounded border border-slate-300 text-xs font-mono w-32"
+            />
+          </td>
+          <td class="py-3 px-4">
+            <select onchange="updateUserRole(${idx}, this.value)" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-bold bg-white">
+              <option value="candidate" ${u.role === 'candidate' ? 'selected' : ''}>داوطلب (Candidate)</option>
+              <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>ادمین (Admin)</option>
+            </select>
+          </td>
+          <td class="py-3 px-4 text-center">
+            ${u.username === 'admin'
+              ? '<span class="text-xs text-slate-400">اصلی</span>'
+              : `<button onclick="deleteUserAccount(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">حذف</button>`
+            }
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateUserPassword(idx, newPass) {
+      if (!newPass.trim()) return;
+      usersList[idx].password = newPass;
+      safeSet(KEYS.USERS, JSON.stringify(usersList));
+      showToast('رمز عبور بروزرسانی شد.', 'success');
+    }
+
+    function updateUserRole(idx, newRole) {
+      usersList[idx].role = newRole;
+      safeSet(KEYS.USERS, JSON.stringify(usersList));
+      showToast('نقش کاربر بروزرسانی شد.', 'success');
+    }
+
+    function deleteUserAccount(idx) {
+      if (!confirm('این حساب کاربری حذف شود؟')) return;
+      usersList.splice(idx, 1);
+      safeSet(KEYS.USERS, JSON.stringify(usersList));
+      renderAdminUsersTable();
+      showToast('حساب حذف شد.', 'info');
+    }
+
+    // --- Tab 4: Branding & Proctoring Settings ---
+    function renderAdminBrandingTab() {
+      document.getElementById('brand-company-name').value = brandingSettings.companyName || '';
+      document.getElementById('brand-max-violations').value = brandingSettings.maxViolations || 5;
+      const preview = document.getElementById('brand-logo-preview');
+      if (brandingSettings.logoDataUrl) {
+        preview.innerHTML = `<img src="${brandingSettings.logoDataUrl}" class="w-full h-full object-contain p-1" />`;
+      } else {
+        preview.innerHTML = `<span class="text-xs text-slate-400 font-bold">بدون لوگو</span>`;
+      }
+    }
+
+    function uploadCompanyLogo(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        brandingSettings.logoDataUrl = e.target.result;
+        renderAdminBrandingTab();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCompanyLogo() {
+      brandingSettings.logoDataUrl = '';
+      renderAdminBrandingTab();
+    }
+
+    function saveBrandingSettings() {
+      brandingSettings.companyName =
+        document.getElementById('brand-company-name').value.trim() || 'Elmino Assessment Hub';
+      brandingSettings.maxViolations =
+        Math.max(1, Number(document.getElementById('brand-max-violations').value) || 5);
+      safeSet(KEYS.BRANDING, JSON.stringify(brandingSettings));
+      applyBrandingEverywhere();
+      showToast('تنظیمات لوگو، نام مجموعه و سقف اخطارها ذخیره شد.', 'success');
+    }
+
+    // ---------------------------------------------------------
+    // 15. INITIALIZATION
+    // ---------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      applyBrandingEverywhere();
+      showView('view-login');
+    });
+  </script>
+</body>
+</html>
